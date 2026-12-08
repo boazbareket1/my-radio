@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הרדיו שלי</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="description" content="רדיו וינטג' אישי עם השם שלכם על הלוחית: מהדורת בוקר רק מהנושאים שמעניינים אתכם, לקריאה או להאזנה.">
+<meta property="og:title" content="הרדיו שלי – תחנה אישית שמשדרת לכם כל בוקר">
+<meta property="og:description" content="בוחרים נושאים, השם שלכם על הלוחית, ומהדורת בוקר של חדשות, סיפורים ורעיונות – לקריאה או להאזנה. © Bareket Studio">
+<meta property="og:image" content="https://boazbareket1.github.io/my-radio/thumb.jpg">
+<meta property="og:url" content="https://boazbareket1.github.io/my-radio/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="מהדורת בוקר אישית בתוך רדיו שולחני משנות ה-50: המשתמש בוחר תחנות (תחומי עניין), מקבל הנחיה להעתקה ל-AI שלו, מדביק את התשובה ומקבל מהדורה מעוצבת כדף תוכניות על נייר שמנת, עם הקראה בקול. ממשק רדיו וינטג' מעץ אגוז עם לוחית פליז שעליה שם המשתמש, סקאלת כוונון עם מחוג וקלידי שנהב. דומה לפודקאסט יומי או לניוזלטר בוקר מותאם אישית.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Limelight&family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, curious, a quiet morning ritual
+   IDEA: a 1950s tabletop radio with a printed program sheet beneath it
+   PICTURE: the real radio photo, alive: brass plate with your name, glowing dial, moving needle, magic eye
+   COLOUR and TYPE: walnut, caramel cloth, brass, cream paper, teal and red dial inks; Suez One / Limelight plates, Frank Ruhl Libre sheet, Heebo controls
+   LAYOUT: one centered column, radio on a cream shelf band, the sheet under it */
+:root{color-scheme:light dark;--bg:light-dark(#e6dccb,#1a120c);--ink:light-dark(#2a1d12,#efe4d2);--soft:light-dark(#6b5640,#bba78c);--shelf:#ece3d1;--paper:#f6efe2;--pink:#2a1d12;--walnut:#6B4226;--brass:#B08D57;--teal:#2f7c7c;--red:#B5432F;--line:#dccfb8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 16px 6px}
+.top svg{width:40px;height:40px;flex:none}
+.top b{font:30px/1 'Suez One',serif;color:var(--ink)}
+.top small{display:block;font:14px/1.3 'Frank Ruhl Libre',serif;color:var(--soft);margin-top:4px}
+</style>
+<header class="top">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#6B4226"/><rect x="7" y="17" width="34" height="17" rx="4" fill="#F3EBDD"/><path d="M11 30H37" stroke="#3E8E8E" stroke-width="1.2"/><path d="M28 30A6 6 0 0 1 40 30Z" transform="translate(-4 0)" fill="#D9822B"/><path d="M30 19V33" stroke="#B5432F" stroke-width="2" stroke-linecap="round"/></svg>
+  <div><b>הרדיו שלי</b><small>כל בוקר. חדשות, עדכונים והדברים המעניינים בתחומים שבחרתי</small></div>
+</header>
+
+<style>
+.shelf{background:var(--shelf);padding:10px max(3vw,8px) 4px;margin-top:6px}
+.stage{position:relative;max-width:620px;margin:0 auto;aspect-ratio:1000/871;container-type:inline-size;user-select:none;-webkit-user-select:none}
+.stage>img{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.ov{position:absolute}
+.plate{left:36.9%;top:34.2%;width:27.4%;height:5.6%;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;color:#3b2a14;text-shadow:0 .12cqw 0 rgba(255,240,200,.65),0 -.06cqw 0 rgba(40,25,5,.4);font-size:2.9cqw;letter-spacing:.02em}
+.plate.he{font-family:'Suez One',serif}.plate.en{font-family:Limelight,serif;font-size:2.5cqw;letter-spacing:.08em}
+.eye{left:45.4%;top:17.6%;width:9.2%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(120,255,170,.85) 0 22%,rgba(60,230,140,.45) 45%,transparent 70%);mix-blend-mode:screen;opacity:0;transition:opacity 1.2s}
+.on .eye{opacity:.55}.ready .eye{opacity:.95;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.6}}
+.grill{left:10%;top:15%;width:80%;height:40%;border-radius:3cqw;background:radial-gradient(ellipse at 50% 55%,rgba(255,190,110,.55),transparent 65%);mix-blend-mode:soft-light;opacity:0;transition:opacity .4s}
+.speaking .grill{animation:breathe 1.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.2}50%{opacity:.9}}
+.dial{left:11.9%;top:58.5%;width:73.8%;height:15%;border-radius:1cqw;transition:background 1.2s,box-shadow 1.2s;background:rgba(25,15,5,.38)}
+.on .dial{background:radial-gradient(ellipse at 50% 50%,rgba(255,200,110,.28),rgba(255,170,80,.08) 70%);mix-blend-mode:normal}
+.band{left:27%;top:62.4%;width:46%;height:7.2%;background:rgba(246,239,226,.93);border-radius:.6cqw;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.band span{font:500 2.7cqw/1 Heebo,sans-serif;color:#2a1d12;transition:opacity .25s}
+.ticks{left:28%;top:69.6%;width:44%;height:1.4%}
+.ticks i{position:absolute;top:0;width:.5cqw;height:100%;border-radius:1px;background:var(--teal);transform:translateX(-50%)}
+.needle{top:59.3%;height:13.4%;width:.55cqw;background:var(--red);border-radius:.3cqw;transform:translateX(-50%);transition:left .9s cubic-bezier(.5,.1,.2,1);box-shadow:0 0 .4cqw rgba(0,0,0,.35)}
+.sun{top:59.8%;width:3.4cqw;height:2cqw;transform:translateX(-50%)}
+.key{top:74.5%;height:6.1%;border:0;background:transparent;padding:0;border-radius:.6cqw;transition:transform .08s,background .15s}
+.key.down{transform:translateY(.5cqw);background:rgba(60,35,10,.22);box-shadow:inset 0 .4cqw .6cqw rgba(0,0,0,.25)}
+.knob{top:81%;width:10.6%;aspect-ratio:1;border-radius:50%;border:0;background:transparent;padding:0;transition:transform .35s}
+.knob::after{content:"";position:absolute;left:50%;top:9%;width:5%;height:16%;background:#d9b878;border-radius:2px;transform:translateX(-50%)}
+.ktag{position:absolute;top:84.6%;transform:translateX(-50%);border:0;padding:.4cqw 1.2cqw;border-radius:.6cqw;background:linear-gradient(#ead39c,#b08d57);color:#3b2410;font:500 2.15cqw/1.1 Heebo,sans-serif;white-space:nowrap;box-shadow:0 .25cqw .4cqw rgba(0,0,0,.45),inset 0 .15cqw 0 rgba(255,250,230,.6)}
+.knob.pwr:not(.lit){animation:invite 2.2s ease-in-out infinite;border-radius:50%}
+@keyframes invite{0%,100%{box-shadow:0 0 0 0 rgba(255,200,110,0)}50%{box-shadow:0 0 0 1.4cqw rgba(255,200,110,.45)}}
+.knob.pwr.lit::before{content:"";position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(circle,rgba(255,150,60,.35),transparent 65%)}
+</style>
+<section class="shelf" aria-label="הרדיו">
+  <div class="stage" id="stage">
+    <img src="radio.jpg" alt="רדיו שולחני משנות ה-50 מעץ אגוז, עם בד רמקול, לוחית פליז, סקאלת כוונון, ארבעה קלידי שנהב ושני כפתורים">
+    <div class="ov grill"></div>
+    <div class="ov eye"></div>
+    <div class="ov plate he" id="plate" aria-live="polite">הרדיו שלי</div>
+    <div class="ov dial"></div>
+    <div class="ov band"><span id="bandTxt">כבוי</span></div>
+    <div class="ov ticks" id="ticks"></div>
+    <svg class="ov sun" id="sun" viewBox="0 0 34 20" aria-hidden="true"><path d="M7 19A10 10 0 0 1 27 19Z" fill="#D9822B"/><path d="M17 6V2M8 9L5 6M26 9L29 6" stroke="#D9822B" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <div class="ov needle" id="needle" style="left:72%"></div>
+    <button class="ov key" data-p="3" style="left:36.2%;width:6.4%" aria-label="תחנה 4"></button>
+    <button class="ov key" data-p="2" style="left:43.1%;width:6.7%" aria-label="תחנה 3"></button>
+    <button class="ov key" data-p="1" style="left:50.2%;width:6.7%" aria-label="תחנה 2"></button>
+    <button class="ov key" data-p="0" style="left:57.1%;width:6.6%" aria-label="תחנה 1"></button>
+    <button class="ov knob pwr" id="power" style="left:10.8%" aria-label="הדלקה וכיבוי"></button>
+    <button class="ov knob" id="tune" style="left:78.6%" aria-label="כוונון לתחנה הבאה"></button>
+    <button class="ktag" data-act="power" style="left:30%">הדלקה ⟵</button>
+    <button class="ktag" data-act="tune" style="left:69.5%">⟶ תחנה הבאה</button>
+  </div>
+  <div class="chips" id="stationChips" aria-label="תחנות"></div>
+  <div class="stpanel" id="stPanel" hidden></div>
+</section>
+<div class="dock" id="dock" aria-label="שליטה מהירה ברדיו"><button data-dock="up" class="dk-up">↑ לרדיו</button><button data-dock="prev" aria-label="תחנה קודמת">›</button><span id="dockName">כבוי</span><button data-dock="next" aria-label="תחנה הבאה">‹</button><button data-dock="play" id="dockPlay" aria-label="האזנה">▶</button></div>
+
+<style>
+.stpanel{max-width:620px;margin:4px auto 8px;background:var(--paper);color:#2a1d12;border-radius:6px;box-shadow:0 6px 18px rgba(60,35,10,.22);border:1px solid #d6c6a6;overflow:hidden}
+.sp-head{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#6B4226;color:#f6efe2}
+.sp-head b{font:20px/1.2 'Suez One',serif;flex:1}
+.sp-head button{min-height:40px;min-width:40px;border-radius:20px;border:1px solid #c9a978;background:#f6efe2;color:#3b2410;font-size:15px;padding:0 12px}
+.sp-vol{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px 12px;background:#f1e6cf;border-bottom:1px solid #d6c6a6;font-family:Heebo,sans-serif}
+.sp-vol input[type=range]{width:120px;accent-color:#6B4226}
+.vnote{font-size:13px;color:#7a6146}
+.sp-body{max-height:min(52vh,460px);overflow-y:auto;padding:12px 16px 4px;overscroll-behavior:contain}
+.sp-body p,.sp-body li{font-family:'Frank Ruhl Libre',serif;font-size:17px;line-height:1.7}
+.sp-body a{color:#2f7c7c}
+.dock{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px max(10px,env(safe-area-inset-right)) 8px;background:#6B4226;color:#f6efe2;box-shadow:0 3px 12px rgba(0,0,0,.3);transform:translateY(-110%);transition:transform .25s}
+.dock.show{transform:none}
+.dock span{font:500 16px Heebo,sans-serif;min-width:0;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;flex:0 1 auto}
+.dock button{min-height:40px;min-width:40px;border-radius:20px;border:1px solid #c9a978;background:#f6efe2;color:#3b2410;font-size:16px;padding:0 10px}
+.dock .dk-up{font-size:14px}
+.ctl{max-width:620px;margin:0 auto;padding:10px 14px 0;display:grid;gap:10px}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.keys button{min-height:44px;line-height:1.15;padding:4px 2px;border:1px solid #cdbb98;border-radius:8px;background:#f7f0df;color:#3b2a14;font-weight:500;font-size:15px;box-shadow:0 2px 0 #cdbb98;transition:transform .08s}
+.keys button.act{background:#e9dcc0;transform:translateY(2px);box-shadow:none}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 6px;scrollbar-width:thin;max-width:620px;margin:0 auto;justify-content:safe center}
+.chips button{flex:none;min-height:38px;padding:0 14px;border-radius:19px;border:1px solid #cdbb98;background:#f7f0df;color:#3b2a14;font-size:14px}
+.chips button.edit-st{border-style:dashed;background:transparent;color:#6B4226}
+.chips button.act{background:var(--walnut);border-color:var(--walnut);color:#f6efe2}
+.hint{font-size:13px;color:var(--soft);text-align:center;margin:0}
+</style>
+<div class="ctl">
+  <div class="keys" id="keyRow" dir="rtl">
+    <button data-k="edition">מהדורה</button><button data-k="deep">העמקה</button><button data-k="archive">ארכיון</button><button data-k="settings">נושאים והגדרות</button>
+  </div>
+  <p class="hint">בחירת תחנה (בקלידים, בכפתור או כאן) פותחת את התוכן שלה לקריאה ולהאזנה</p>
+</div>
+
+<style>
+.sheet{max-width:660px;margin:16px auto 0;padding:0 12px}
+.paper{background:var(--paper);color:#2a1d12;border-radius:4px;padding:clamp(20px,5vw,38px);box-shadow:0 1px 0 #d9ccb3,0 10px 30px rgba(60,35,10,.18);background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(176,141,87,.06) 31px 32px)}
+.paper h2{font:30px/1.1 'Suez One',serif;margin:0 0 6px;color:#3b2410;text-wrap:balance}
+.paper h3{font:21px/1.2 'Suez One',serif;margin:26px 0 8px;color:#3b2410;display:flex;align-items:center;gap:8px}
+.paper h3 em{font:500 12px Heebo,sans-serif;font-style:normal;color:#7a6146;border:1px solid #d6c6a6;border-radius:10px;padding:1px 8px}
+.paper p,.paper li{font-family:'Frank Ruhl Libre',serif;font-size:17px;line-height:1.7}
+.paper a{color:var(--teal)}
+.meta{font-size:14px;color:#7a6146;margin:0 0 14px}
+.rule{border:0;border-top:1px double #c9b48e;border-top-width:3px;margin:12px 0 4px}
+.lbl{display:block;font-weight:500;margin:18px 0 6px}
+.in{width:100%;min-height:44px;border:1px solid #cdbb98;border-radius:8px;background:#fffaf0;padding:8px 12px;font-size:16px;color:#2a1d12}
+textarea.in{min-height:150px;font-family:'Frank Ruhl Libre',serif}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.tag{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #cdbb98;background:#fffaf0;color:#3b2a14;font-size:15px}
+.seg button.act,.tag.act{background:#6B4226;border-color:#6B4226;color:#f6efe2}
+.btn{min-height:46px;padding:0 20px;border-radius:8px;border:0;background:#6B4226;color:#f6efe2;font-weight:500;font-size:16px}
+.btn.alt{background:transparent;border:1px solid #6B4226;color:#6B4226}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.err{color:#a2321f;font-size:14px;margin:6px 0 0;min-height:1em}
+.steps{list-style:none;padding:0;margin:18px 0 0;counter-reset:s}
+.steps>li{counter-increment:s;position:relative;padding-inline-start:44px;margin-bottom:22px;font-family:Heebo,sans-serif;font-size:16px}
+.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:32px;height:32px;border-radius:50%;background:#B08D57;color:#fff;font:20px/32px 'Suez One',serif;text-align:center}
+.mix{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 10px;align-items:center;margin-top:8px;font-size:14px}
+.mix input{width:100%;accent-color:#6B4226}
+.mix small{grid-column:2;color:#7a6146;font-size:13px;margin-top:-6px}
+.item{margin:0 0 16px;padding:0 0 12px;border-bottom:1px dashed #d8c8a8}
+.item:last-child{border-bottom:0}
+.item .n{font:16px 'Suez One',serif;color:#B5432F;margin-inline-end:6px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.acts button{min-height:34px;padding:0 10px;border-radius:17px;border:1px solid #d6c6a6;background:#fffaf0;color:#5a4329;font-size:13px}
+.acts button.on{background:#e7f0ec;border-color:#2f7c7c;color:#1d5a5a}
+.player{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:12px;padding:12px;border:1px solid #d6c6a6;border-radius:8px;background:#fffaf0;font-family:Heebo,sans-serif}
+.pl-c{display:flex;align-items:center;gap:6px;font-size:14px;color:#5a4329}
+.pl-c input[type=range]{width:110px;accent-color:#6B4226}
+.secplay{margin-inline-start:auto;width:36px;height:36px;border-radius:50%;border:1px solid #d6c6a6;background:#fffaf0;color:#6B4226;font-size:13px;flex:none}
+.sec.tuned{box-shadow:inset -3px 0 0 #B5432F;padding-inline-start:12px;transition:box-shadow .3s}
+.sec.tuned .secplay{margin-inline-end:6px}
+.sec.now{background:linear-gradient(90deg,transparent,rgba(217,130,43,.10),transparent);border-radius:6px}
+.sample{display:inline-block;font-size:13px;background:#fbe9c9;color:#7a4b10;border-radius:10px;padding:2px 10px;margin-bottom:8px}
+.arch{list-style:none;padding:0;margin:10px 0 0}
+.arch li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #d8c8a8;font-family:Heebo,sans-serif;font-size:15px}
+.arch li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+details summary{cursor:pointer;color:#7a6146;font-size:14px;margin-top:8px}
+.sharebox{background:#fffaf0;border:1px solid #d6c6a6;border-radius:8px;padding:14px;margin-bottom:16px;font-family:Heebo,sans-serif}
+.toast{position:sticky;bottom:12px;margin:12px auto 0;max-width:320px;text-align:center;background:#2a1d12;color:#f6efe2;border-radius:20px;padding:8px 16px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+<main class="sheet"><div class="paper" id="paper" aria-live="polite"></div><div class="toast" id="toast" role="status"></div></main>
+
+<style>
+.foot{text-align:center;padding:26px 16px 34px;font-size:13px;color:var(--soft)}
+.foot b{font-family:'Suez One',serif;font-weight:400}
+</style>
+<footer class="foot"><b>הרדיו שלי</b> · כלי מבית © Bareket Studio</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='myradio.v1';
+const TOOL_URL='https://boazbareket1.github.io/my-radio/';
+const CLAUDE_URL='https://claude.ai/artifact/2n4UqyiMkfxQM3HnpCAjaV';
+const SLUG='0e63c0c3-8554-4d03-a0e7-2b59fa308236';
+const AIS=[['claude','Claude','https://claude.ai/new'],['gemini','Gemini','https://gemini.google.com/app'],['chatgpt','ChatGPT','https://chatgpt.com/'],['other','אחר','']];
+let DB=null,UID=null,SAMPLE_FN=null,lastProf='',writing=false;
+const DEFAULTS=['טכנולוגיה ו-AI','מדע וחלל','גוף, בריאות ותזונה','נפש, תודעה והתפתחות אישית','מוזיקה ואמנות','היסטוריה וסיפורים נשכחים','טבע וסביבה','כלכלה ועבודה','פילוסופיה ורעיונות','ספורט','תרבות, קולנוע וספרים','חינוך והורות','אוכל ובישול','טיולים ומקומות בעולם'];
+const LANGS=[['he','עברית','he-IL'],['en','English','en-US'],['ar','العربية','ar'],['ru','Русский','ru-RU'],['fr','Français','fr-FR'],['es','Español','es-ES']];
+const MIX=['חדשות בלבד','תערובת','סיפורים והעמקה'];
+const H={he:{open:'פתיח',bottom:'השורה התחתונה',st:'תחנה',arch:'סיפור מהארכיון',fig:'דמות היום',con:'מושג היום',q:'שאלה לסקרנות',close:'סגירה'},en:{open:'Opening',bottom:'The bottom line',st:'Station',arch:'From the archive',fig:'Person of the day',con:'Concept of the day',q:'A question for curiosity',close:'Closing'}};
+const ROLE_OF={};for(const L of Object.values(H))for(const[k,v]of Object.entries(L))if(k!=='st')ROLE_OF[v.toLowerCase()]=k;
+
+let S={settings:null,feedback:{like:[],less:[]},editions:[]};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+let mode='',power=false,cur=0,viewing=null,draft=null,speaking=false,sample=false;
+const stage=$('#stage'),paper=$('#paper');
+
+let ac=null,TTS=null,curParts=[],speakId=0;
+try{if(window.claude&&claude.use)claude.use('tts').then(t=>{TTS=t||null;if(!t)return;t.onLine(({id})=>{if(!speaking||!id)return;const[a,b]=String(id).split(':');if(b==='0')hl(curParts.find(p=>String(p.si)===a))})}).catch(()=>{})}catch(e){}
+const actx=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}return ac};
+function noise(dur,freq,q,vol){const a=actx();if(!a)return;const b=a.createBuffer(1,a.sampleRate*dur,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=freq;f.Q.value=q;const g=a.createGain();g.gain.setValueAtTime(vol,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+dur);s.connect(f).connect(g).connect(a.destination);s.start()}
+function mclick(at,vol){const a=actx();if(!a)return;const sr=a.sampleRate,len=Math.floor(sr*.03),b=a.createBuffer(1,len,sr),x=b.getChannelData(0);
+  for(let i=0;i<len;i++){const t=i/sr;x[i]=(Math.random()*2-1)*Math.exp(-t*900)*.7+Math.sin(2*Math.PI*190*t)*Math.exp(-t*170)*.5}
+  const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=120;const g=a.createGain();g.gain.value=(vol||.22)*(S.vol??.9);s.connect(f).connect(g).connect(a.destination);s.start(a.currentTime+(at||0))}
+function whistle(at,d){const a=actx();if(!a)return;const t=a.currentTime+at,o=a.createOscillator(),g=a.createGain();o.type='sine';
+  o.frequency.setValueAtTime(820,t);o.frequency.exponentialRampToValueAtTime(70,t+d*.5);o.frequency.exponentialRampToValueAtTime(420,t+d*.85);
+  const l=a.createOscillator(),lg=a.createGain();l.frequency.value=4;lg.gain.value=6;l.connect(lg).connect(o.frequency);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.03,t+.12);g.gain.setValueAtTime(.03,t+d*.6);g.gain.linearRampToValueAtTime(0,t+d);
+  o.connect(g).connect(a.destination);o.start(t);l.start(t);o.stop(t+d+.05);l.stop(t+d+.05);
+  const sr=a.sampleRate,len=Math.floor(sr*d),b=a.createBuffer(1,len,sr),x=b.getChannelData(0);let br=0;for(let i=0;i<len;i++){br=(br+.02*(Math.random()*2-1))*.995;x[i]=br*Math.sin(Math.PI*i/len)}
+  const n=a.createBufferSource();n.buffer=b;const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=1400;const ng=a.createGain();ng.gain.value=.5;n.connect(f).connect(ng).connect(a.destination);n.start(t)}
+function hum(at,d,up){const a=actx();if(!a)return;const t=a.currentTime+at,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=100;
+  if(up){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.025,t+d*.4);g.gain.linearRampToValueAtTime(0,t+d)}else{g.gain.setValueAtTime(.03,t);g.gain.exponentialRampToValueAtTime(.0005,t+d)}
+  o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)}
+const SND={};['on','tune1','tune2','tune3','tune4','tune5','off'].forEach(k=>{try{const au=new Audio('snd/'+k+'.mp3');au.preload='auto';SND[k]=au}catch(e){}});
+let curAu=null,lastTune='';
+function play(k,fb){const src=SND[k];if(!src){fb&&fb();return}try{const au=src.cloneNode();au.volume=(k==='click'?.5:.55)*(S.vol??.9);if(k!=='click'&&curAu){try{curAu.pause()}catch(e){}}if(k!=='click')curAu=au;const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{fb&&fb()})}catch(e){fb&&fb()}}
+const click=()=>mclick(0,.2);
+const staticS=()=>{mclick(0,.16);mclick(.07,.13);mclick(.14,.1);setTimeout(()=>{let k;do{k='tune'+(1+Math.floor(Math.random()*5))}while(k===lastTune);lastTune=k;play(k)},120)};
+const chime=()=>{mclick(0,.24);setTimeout(()=>play('on'),90)};
+const offSound=()=>{mclick(0,.24);setTimeout(()=>play('off',()=>hum(.02,.8,false)),70)};
+
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2200)}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('הועתק');return true}catch(e){toast('ההעתקה נחסמה – סמן והעתק ידנית');return false}}
+
+const stations=()=>(S.settings?.stations||[]).map(s=>s.name);
+const dialStops=()=>['בוקר טוב',...stations()];
+function plateText(){const st=S.settings;if(!st)return 'הרדיו שלי';const n=(st.name||'').trim();if(st.plateLang==='en')return 'RADIO '+(st.nameEn||n).toUpperCase();return 'הרדיו של '+n}
+function renderRadio(){
+  const pl=$('#plate');pl.textContent=plateText();pl.className='ov plate '+(S.settings?.plateLang==='en'?'en':'he');
+  const L=pl.textContent.length;pl.style.fontSize=(S.settings?.plateLang==='en'?Math.min(3,44/Math.max(L,1)):Math.min(3.5,52/Math.max(L,1)))+'cqw';
+  const stops=dialStops(),n=stops.length;
+  $('#ticks').innerHTML=stops.map((_,i)=>`<i style="left:${((pos(i,n)-28)/44*100).toFixed(2)}%;width:${i?'.5':'.9'}cqw"></i>`).join('');
+  $('#sun').style.left=pos(0,n)+'%';
+  stage.classList.toggle('on',power);
+  $('#power').classList.toggle('lit',power);
+  const pt=document.querySelector('[data-act=power]');if(pt)pt.textContent=(power?'כיבוי':'הדלקה')+' ⟵';
+  moveNeedle();
+  const dn=$('#dockName');if(dn)dn.textContent=power?(dialStops()[cur]||''):'כבוי';
+  $('#stationChips').innerHTML=stops.map((s,i)=>`<button data-i="${i}" class="${i===cur&&power?'act':''}">${esc(s)}</button>`).join('')+(S.settings?'<button class="edit-st" id="editTopics">＋ בחירת נושאים</button>':'');
+  document.querySelectorAll('.key[data-p]').forEach(b=>{const k=+b.dataset.p,st=stations();b.classList.toggle('down',power&&cur===(k<st.length?k+1:0));b.setAttribute('aria-label','תחנה: '+(st[k]||'בוקר טוב'))});
+  document.querySelectorAll('[data-k]').forEach(b=>{const a=b.dataset.k===mode;b.classList.toggle('act',a);b.classList.toggle('down',a&&b.classList.contains('key'))});
+}
+function pos(i,n){return n<2?50:72-(i*(44/(n-1)))}
+function moveNeedle(){const stops=dialStops(),n=stops.length;$('#needle').style.left=(power?pos(cur,n):72.8)+'%';const b=$('#bandTxt');b.style.opacity=0;setTimeout(()=>{b.textContent=power?stops[cur]||'':'כבוי';b.style.opacity=1},180)}
+
+function setPower(v,silent){power=v;if(v){if(!silent)chime();cur=0}else{stopSpeak()}stage.classList.toggle('ready',v&&!!todayEd());renderRadio()}
+function tune(i,q){if(!power){setPower(true)}const n=dialStops().length;cur=((i%n)+n)%n;if(q)click();else staticS();$('#tune').style.transform=`rotate(${cur*38}deg)`;renderRadio();showStation()}
+
+const norm=x=>String(x||'').replace(/[\s\-–—"'״׳.,]/g,'').toLowerCase();
+function showStation(){
+  if(mode!=='edition'){stopSpeak();mode='edition';sample=false;viewing=null;renderToday();renderRadio()}
+  const pn=$('#stPanel'),name=cur===0?'בוקר טוב':(stations()[cur-1]||'');
+  document.querySelectorAll('.sec.tuned').forEach(e=>e.classList.remove('tuned'));
+  let el=null;if(viewing){if(cur===0)el=document.querySelector('.sec[data-si="0"]');else{const n=norm(name);el=[...document.querySelectorAll('.sec[data-name]')].find(e=>{const m=norm(e.dataset.name);return m&&(m===n||m.includes(n)||n.includes(m))})}}
+  let body;if(!viewing)body='<p>עוד אין מהדורה היום. התוכן של התחנה יופיע כאן כשהמהדורה תגיע.</p>';else if(!el)body='<p>בתחנה הזו אין פריטים במהדורה הזו.</p>';else{const c=el.cloneNode(true);const h=c.querySelector('h3');if(h)h.remove();body=c.innerHTML;el.classList.add('tuned')}
+  pn.dataset.si=el?el.dataset.si:'';
+  pn.innerHTML=`<div class="sp-head"><b>${esc(name)}</b>${el?`<button id="spPlay">${speaking?'■ עצור':'▶ התחנה'}</button><button id="spFrom" style="${speaking?'display:none':''}">▶ מכאן והלאה</button>`:''}<button id="spClose" aria-label="סגירה">✕</button></div>${el?spVol():''}<div class="sp-body">${body}</div>`;
+  pn.hidden=false;pn.scrollIntoView({behavior:'smooth',block:'nearest'});
+  if(speaking&&el){const si=+el.dataset.si;stopSpeak();setTimeout(()=>speak(si),150)}
+}
+function volNote(){return TTS&&S.voiceSrc!=='device'?'בקול Claude העוצמה נקבעת בכפתורי הטלפון':''}
+function spVol(){const both=TTS&&('speechSynthesis' in window);return `<div class="sp-vol"><label class="pl-c">עוצמה<input type="range" class="volr" min="0" max="1" step="0.05" value="${S.vol??.9}" aria-label="עוצמה"></label>${both?`<label class="pl-c">קול<select class="in voicer" style="width:auto;min-height:36px;padding:4px 8px"><option value="claude" ${S.voiceSrc!=='device'?'selected':''}>Claude</option><option value="device" ${S.voiceSrc==='device'?'selected':''}>המכשיר</option></select></label>`:''}<span class="vnote">${volNote()}</span></div>`}
+function closePanel(){const pn=$('#stPanel');pn.hidden=true;pn.innerHTML='';document.querySelectorAll('.sec.tuned').forEach(e=>e.classList.remove('tuned'))}
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const todayEd=()=>S.editions.find(e=>e.date===todayStr());
+const fmtDate=ds=>{const[y,m,d]=ds.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
+const langInfo=()=>LANGS.find(l=>l[0]===(S.settings?.lang||'he'))||LANGS[0];
+
+function buildPrompt(sched){
+  const st=S.settings,d=new Date(),he=st.lang==='he',hd=he?H.he:H.en;
+  const back=sched?24:((d.getDay()===0||d.getDay()===1)?48:24);
+  const dateTxt=d.toLocaleDateString(he?'he-IL':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const len={3:'כ-3 דקות קריאה: 3–4 ידיעות קצרות בסך הכול, ושאר החלקים בשורה או שתיים',7:'כ-7 דקות קריאה: 5–7 ידיעות בסך הכול',15:'כ-15 דקות קריאה: 8–12 ידיעות, וסיפור ארכיון ארוך יותר'}[st.length];
+  const mixTxt=['חדשות בלבד מ'+back+' השעות האחרונות','תערובת: חדשות עדכניות וגם סיפור, דמות או תגלית מהתחום','סיפורים, דמויות, מושגים ותגליות (לא חובה חדשות)'];
+  const fb=[];if(S.feedback.like.length)fb.push('פריטים שאהבתי לאחרונה (תן עוד בכיוון הזה): '+S.feedback.like.slice(-8).join(' | '));if(S.feedback.less.length)fb.push('פחות מעניין אותי (הפחת): '+S.feedback.less.slice(-8).join(' | '));
+  const stLines=st.stations.map(s=>`- ${s.name} — ${mixTxt[s.mix]}`).join('\n');
+  const tmpl=[`## ${hd.open}`,he?`בוקר טוב, ${st.name}! (תאריך ומשפט פתיחה על היום)`:`Good morning, ${st.name}! (date and one opening line)`,`## ${hd.bottom}`,he?'(התמונה הגדולה של היום ב-2 משפטים)':'(the big picture in 2 sentences)',...st.stations.flatMap(s=>[`## ${hd.st}: ${s.name}`,he?'1. **כותרת** — מי האדם או הגוף (שורה), מה קרה, שורת רקע. [מקור](https://...)':'1. **Headline** — who (one line), what happened, one line of background. [source](https://...)']),`## ${hd.arch}`,'...',`## ${hd.fig}`,'...',`## ${hd.con}`,'...',`## ${hd.q}`,'...',`## ${hd.close}`,he?'רוצה להעמיק? בקש ממני לספר עוד על כל פריט לפי המספר שלו.':'Want more? Ask me about any item by its number.'].join('\n');
+  return `אתה העורך והמגיש של "${plateText()}" – מהדורת בוקר אישית.
+${sched?'בדוק מה התאריך האמיתי של היום.':'היום '+dateTxt+'.'} השתמש בחיפוש ברשת וחפש מה קרה ב-${back} השעות האחרונות${sched?' (בימי ראשון ושני: 48 השעות האחרונות)':''}, לפי התאריך האמיתי של היום. אם אין לך גישה לחיפוש ברשת, כתוב זאת בשורה אחת בפתיח ותן רק סיפורים, דמויות ומושגים.
+
+התחנות (תחומי העניין שלי):
+${stLines}
+
+אורך: ${len}.
+שפה: כתוב את כל המהדורה ב${langInfo()[1]}${he?'':' (keep the section headings exactly as in the template below)'}.
+${fb.length?fb.join('\n')+'\n':''}
+כללים:
+- טון סקרן, חם וצופה פני עתיד. גם הישגים וגם חששות, בלי סנסציה ובלי אבדון.
+- כל ידיעה היא סיפור קטן: כותרת, מי האדם או הגוף בשורה אחת, מה קרה, שורת רקע על מה שקדם לזה, וקישור למקור.
+- עדיפות למקורות ראשוניים (הפוסט של האדם עצמו, בלוג של מעבדה, כתבה ממקור אמין). אל תמציא עובדות או ציטוטים. ציטוט ישיר קצר מ-15 מילים.
+- תחנה שלא קרה בה משהו מעניין היום: תן סיפור, דמות או תגלית מהתחום, גם אם הם ישנים, וציין שזה מהארכיון. ביום שקט אמור שהוא שקט.
+- "דמות היום": מאיפה באה, נקודת מפנה, איך הגיעה לאן שהיא, איפה לעקוב. "מושג היום": מושג אחד בפשטות ומאיפה הגיע הרעיון. "שאלה לסקרנות": שאלה פתוחה לקחת ליום.
+- כתוב כך שיהיה נעים להקריא בקול: משפטים קצרים, בלי טבלאות ובלי אימוג'י.
+
+החזר את המהדורה בדיוק במבנה הזה, עם הכותרות האלה (שורות שמתחילות ב-##), בלי שום טקסט לפני או אחרי:
+
+${tmpl}`;
+}
+function deepPrompt(it){const he=S.settings?.lang!=='en';return `בהמשך למהדורת הבוקר שלי ("${plateText()}"), ספר לי עוד על הפריט הזה:
+${it.title?it.title+' — ':''}${stripMd(it.text)}
+
+חפש ברשת מקורות נוספים. תן רקע, מה זה אומר, מה הוויכוח או השאלות הפתוחות, ומה כדאי לעקוב הלאה. כתוב ב${langInfo()[1]}, בטון סקרן וחם, עם קישורים למקורות.`}
+
+const sayText=t=>stripMd(String(t).replace(/\[(מקור|source|קישור|link)[^\]]*\]\([^)]*\)/gi,''));
+const stripMd=t=>String(t).replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g,'$1').replace(/https?:\/\/\S+/g,'').replace(/\*\*|__|`/g,'').replace(/\s+/g,' ').trim();
+function inline(t){let s=esc(t);s=s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,(m,a,u)=>`<a href="${u}" target="_blank" rel="noopener">${a}</a>`);s=s.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g,(m,p,u)=>`${p}<a href="${u}" target="_blank" rel="noopener">מקור</a>`);s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');return s}
+
+function headingOf(line){
+  const c=line.replace(/^[#\s*_>]+/,'').replace(/[*_:：\s]+$/,'').trim();
+  const m=c.match(/^(תחנה|station)\s*[:：\-–]\s*(.+)$/i);if(m&&c.length<70)return {role:'st',name:m[2].replace(/[*_]+/g,'').trim()};
+  const r=ROLE_OF[c.toLowerCase()];return r&&c.length<40?{role:r}:null;
+}
+function parse(text){
+  const secs=[];let s=null,it=null;
+  for(const raw of String(text).replace(/\r/g,'').split('\n')){
+    const line=raw.trim();if(!line){it=null;if(s&&s.paras&&s.paras.length&&s.paras[s.paras.length-1]!=='')s.paras.push('');continue}
+    const h=(/^#{1,4}\s/.test(line)||line.length<60)?headingOf(line):null;
+    if(h){s={role:h.role,name:h.name||'',items:[],paras:[]};secs.push(s);it=null;continue}
+    if(!s){s={role:'open',name:'',items:[],paras:[]};secs.push(s)}
+    const num=line.match(/^(\d{1,2})[.)]\s+(.*)$/);
+    if(s.role==='st'&&(num||/^[-•*]\s+/.test(line)&&!it)){const body=num?num[2]:line.replace(/^[-•*]\s+/,'');const tm=body.match(/^\*\*(.+?)\*\*\s*[—–\-:]?\s*(.*)$/);it={title:tm?tm[1]:'',text:tm?tm[2]:body};s.items.push(it);continue}
+    if(s.role==='st'&&it){it.text+=' '+line;continue}
+    if(s.role==='st'&&!s.items.length){it={title:'',text:line};s.items.push(it);continue}
+    s.paras.push(line);
+  }
+  for(const x of secs)x.paras=x.paras.join('\n').split(/\n{2,}|\n(?=\S)/).map(p=>p.trim()).filter(Boolean);
+  return secs;
+}
+
+function itemsOf(secs){const out=[];let k=0;secs.forEach((s,si)=>{if(s.role==='st')s.items.forEach(it=>out.push({...it,station:s.name,id:'i'+(++k)}));else if(['arch','fig','con'].includes(s.role)&&s.paras.length)out.push({title:(H.he[s.role]),text:s.paras.join(' '),station:H.he[s.role],id:'i'+(++k)})});return out}
+
+function renderEdition(ed){
+  const secs=parse(ed.text),he=true;let stIdx=-1,k=0;
+  const name=S.settings?.name||'';
+  let h=`${ed.sample?'<span class="sample">מהדורה לדוגמה – כך תיראה המהדורה שלך</span>':''}<h2>מהדורת הבוקר</h2><p class="meta">${esc(fmtDate(ed.date))} · ${esc(ed.sample?'הרדיו שלי':plateText())}</p>
+  <div class="player"><button class="btn" id="play">${speaking?'■ עצור הקראה':'▶ האזנה לכל המהדורה'}</button>
+  <label class="pl-c">עוצמה<input type="range" id="vol" class="volr" min="0" max="1" step="0.05" value="${S.vol??.9}"></label>
+  <label class="pl-c">קצב<select class="in" id="rate" style="width:auto;min-height:40px">${[['.85','רגוע'],['1','רגיל'],['1.15','מהיר']].map(o=>`<option value="${o[0]}" ${String(S.rate??1)===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label>
+  ${TTS&&('speechSynthesis' in window)?`<label class="pl-c">קול<select class="in voicer" id="voiceSrc" style="width:auto;min-height:40px"><option value="claude" ${S.voiceSrc!=='device'?'selected':''}>Claude</option><option value="device" ${S.voiceSrc==='device'?'selected':''}>המכשיר</option></select></label>`:''}
+  <p class="meta" id="volNote" style="margin:0;width:100%">${TTS&&S.voiceSrc!=='device'?'בקול של Claude העוצמה נשלטת מכפתורי הטלפון. כדי לשלוט בעוצמה מכאן, בחרו "קול: המכשיר".':'פעם אחת ▶ מקריא את כל המהדורה ברצף, ולחיצה נוספת עוצרת.'}</p></div>
+  <div class="row"><button class="btn alt" id="shareEd">שתף עם חברים</button>${ed.sample||ed!==todayEd()?'':'<button class="btn alt sm" id="redo">הדבק מהדורה אחרת</button>'}</div><hr class="rule">`;
+  if(!secs.length)h+='<p>לא הצלחתי לקרוא את המהדורה.</p>';
+  secs.forEach((s,si)=>{
+    const id=s.role==='st'?'sec-st-'+(++stIdx):'sec-'+s.role;
+    const title=s.role==='st'?`<span>${esc(s.name)}</span><em>תחנה</em>`:esc(H.he[s.role]||'');
+    h+=`<section class="sec" id="${id}" data-si="${si}" data-name="${esc(s.name)}">${s.role==='open'&&!s.name?'':`<h3>${title}<button class="secplay" data-playsec="${si}" aria-label="האזנה לחלק הזה">▶</button></h3>`}`;
+    if(s.role==='st')h+=s.items.map(it=>{k++;const key=(it.title||stripMd(it.text).slice(0,60));const lk=S.feedback.like.includes(key),ls=S.feedback.less.includes(key);return `<div class="item"><p><span class="n">${k}.</span>${it.title?`<strong>${inline(it.title)}</strong> — `:''}${inline(it.text)}</p>${ed.sample?'':`<div class="acts"><button data-fb="like" data-key="${esc(key)}" class="${lk?'on':''}">אהבתי</button><button data-fb="less" data-key="${esc(key)}" class="${ls?'on':''}">פחות מזה</button><button data-more="${k}">ספר לי עוד</button><button data-share="${k}">שתף</button></div>`}</div>`}).join('');
+    h+=s.paras.map(p=>`<p>${inline(p)}</p>`).join('');
+    h+='</section>';
+  });
+  paper.innerHTML=h;
+  paper._items=[];secs.filter(s=>s.role==='st').forEach(s=>s.items.forEach(it=>paper._items.push(it)));
+  paper._secs=secs;
+}
+
+function narration(secs){
+  const st=S.settings||{name:''},he=(st.lang||'he')==='he',out=[];
+  for(const s of secs){
+    const lines=[];
+    if(s.role==='st')lines.push((he?'ועכשיו, לתחנת ':'And now, to the station: ')+s.name+'.');
+    else if(s.role==='arch')lines.push(he?'ומהארכיון.':'From the archive.');
+    else if(s.role==='fig')lines.push(he?'דמות היום.':'Person of the day.');
+    else if(s.role==='con')lines.push(he?'מושג היום.':'Concept of the day.');
+    else if(s.role==='q')lines.push(he?'ושאלה לסקרנות.':'And a question for your curiosity.');
+    s.items.forEach(it=>lines.push(sayText((it.title?it.title+'. ':'')+it.text)));
+    s.paras.forEach(p=>lines.push(sayText(p)));
+    out.push({si:secs.indexOf(s),role:s.role,name:s.name,lines});
+  }
+  if(st.name)out.push({si:-1,lines:[he?`זה היה ${plateText()}. כלי מבית סטודיו ברקת.`:`This was ${plateText()}. A tool by Bareket Studio.`]});
+  return out;
+}
+function voiceFor(code){const vs=speechSynthesis.getVoices();const base=code.split('-')[0];return vs.find(v=>v.lang===code)||vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(base))||vs.find(v=>base==='he'&&/^iw/i.test(v.lang))||null}
+function stopSpeak(){speakId++;speaking=false;const sp=$('#spPlay');if(sp)sp.textContent='▶ התחנה';const sf=$('#spFrom');if(sf){sf.textContent='▶ מכאן והלאה';sf.style.display=''}document.querySelectorAll('.secplay').forEach(b=>b.textContent='▶');const dp=$('#dockPlay');if(dp)dp.textContent='▶';try{speechSynthesis.cancel()}catch(e){}try{TTS&&TTS.stop()}catch(e){}stage.classList.remove('speaking');document.querySelectorAll('.sec.now').forEach(e=>e.classList.remove('now'));const b=$('#play');if(b)b.textContent='▶ האזנה לכל המהדורה'}
+function setPlayLbl(){const b=$('#play');if(b)b.textContent='■ עצור הקראה';const sp=$('#spPlay');if(sp)sp.textContent='■ עצור';const sf=$('#spFrom');if(sf)sf.style.display='none';document.querySelectorAll('.secplay').forEach(b=>b.textContent='■');const dp=$('#dockPlay');if(dp)dp.textContent='■'}
+function hl(p){if(!p)return;document.querySelectorAll('.sec.now').forEach(e=>e.classList.remove('now'));const el=document.querySelector(`.sec[data-si="${p.si}"]`);if(el){el.classList.add('now');if($('#stPanel').hidden)el.scrollIntoView({behavior:'smooth',block:'center'})}const stI=p.role==='st'?stations().indexOf(p.name):-1;const nc=stI>=0?stI+1:(p.role==='open'?0:cur);if(nc!==cur){cur=nc;renderRadio()}}
+function speakClaude(only,from){
+  if(!power)setPower(true,true);
+  curParts=narration(paper._secs||[]);if(only!=null)curParts=curParts.filter(p=>p.si===only);else if(from!=null)curParts=curParts.filter(p=>p.si>=from||p.si<0);const my=++speakId;const lang=S.settings?.lang||'he',rate=+(S.rate||1);
+  const lines=[];curParts.forEach(p=>p.lines.forEach((l,j)=>{if(l)lines.push({text:l.slice(0,1990),id:p.si+':'+j,language:lang,rate})}));
+  if(!lines.length)return;
+  speaking=true;stage.classList.add('speaking');setPlayLbl();
+  TTS.speak(lines).then(()=>{if(my===speakId&&speaking)stopSpeak()}).catch(e=>{if(my!==speakId||!speaking)return;stopSpeak();if(e&&e.code==='rate_limited')toast('רגע, יותר מדי בקשות. נסו שוב עוד מעט');else if(e&&e.code==='not_granted'){TTS=null;toast('הקול של Claude כבוי – אנסה את קול הדפדפן');}else toast('ההקראה נעצרה')});
+}
+function speak(only,from){
+  if(speaking){stopSpeak();return}
+  const dev=('speechSynthesis' in window);if(TTS&&(S.voiceSrc!=='device'||!dev)){speakClaude(only,from);return}
+  if(!('speechSynthesis' in window)){toast('כאן אין הקראה. פתחו את הרדיו בתוך Claude או בדפדפן Chrome');return}
+  if(!power)setPower(true,true);
+  let parts=narration(paper._secs||[]);if(only!=null)parts=parts.filter(p=>p.si===only);else if(from!=null)parts=parts.filter(p=>p.si>=from||p.si<0);const my=++speakId,code=langInfo()[2],v=voiceFor(code),rate=+(S.rate||1);
+  if(!v&&code.startsWith('he'))toast('לא נמצא במכשיר קול בעברית – ייתכן שההקראה תישמע משובשת');
+  speaking=true;stage.classList.add('speaking');setPlayLbl();
+  const q=[];parts.forEach(p=>p.lines.forEach((l,j)=>{if(l)q.push({t:l,p,first:j===0})}));
+  let i=0;
+  const next=()=>{if(!speaking||my!==speakId)return;if(i>=q.length){stopSpeak();return}const u=q[i++];
+    if(u.first)hl(u.p);
+    const ut=new SpeechSynthesisUtterance(u.t);ut.lang=v?v.lang:code;if(v)ut.voice=v;ut.rate=rate;ut.volume=S.vol??.9;ut.onend=next;ut.onerror=next;speechSynthesis.speak(ut)};
+  try{speechSynthesis.cancel()}catch(e){}next();
+}
+
+function pushProfile(){if(!DB||!UID||!S.settings)return;const data={settings:S.settings,prompt:buildPrompt(true),updated:Date.now()};const sig=JSON.stringify([data.settings,data.prompt]);if(sig===lastProf)return;lastProf=sig;DB.collection('data/users/'+UID).doc('profile').set(data).catch(()=>{lastProf=''})}
+const edCol=()=>DB.collection('data/users/'+UID+'/lists/editions');
+function cloudSave(ed){if(DB&&UID)edCol().doc(ed.date).set({date:ed.date,text:ed.text,ts:ed.ts||Date.now(),source:ed.source||'paste'}).catch(()=>{})}
+function cloudDel(date){if(DB&&UID)edCol().doc(date).delete().catch(()=>{})}
+function addEdition(text,source){const d=todayStr();S.editions=S.editions.filter(x=>x.date!==d);const ed={date:d,text,ts:Date.now(),source};S.editions.unshift(ed);S.editions=S.editions.slice(0,30);save();cloudSave(ed);return ed}
+async function initCloud(){try{
+  if(!(window.claude&&claude.use))return;
+  claude.use('sample').then(f=>{SAMPLE_FN=f||null;if(SAMPLE_FN&&mode==='edition'&&!todayEd()&&!viewing)renderToday()}).catch(()=>{});
+  const db=await claude.use('db');if(!db)return;const user=await claude.use('user');if(!user)return;
+  UID=await user.id();DB=db;
+  edCol().onSnapshot(snap=>{let ch=false;for(const d of snap.docs){const v=d.data();if(!v||!v.date||!v.text)continue;const i=S.editions.findIndex(e=>e.date===v.date);if(i<0){S.editions.push({date:v.date,text:v.text,ts:v.ts||0,source:v.source||''});ch=true}else if((v.ts||0)>(S.editions[i].ts||0)){S.editions[i]=Object.assign({},S.editions[i],{text:v.text,ts:v.ts,source:v.source||''});ch=true}}
+    if(ch){S.editions.sort((a,b)=>b.date.localeCompare(a.date));S.editions=S.editions.slice(0,30);save();if(todayEd())stage.classList.add('ready');if(mode==='edition'&&!speaking&&!sample&&(!viewing||viewing.date===todayStr()))renderToday()}},()=>{});
+  if(S.settings)pushProfile();
+  else{const p=await db.collection('data/users/'+UID).doc('profile').get();if(p.exists&&!(p.metadata&&p.metadata.fromCache)){const v=p.data();if(v&&v.settings&&!S.settings){S.settings=JSON.parse(JSON.stringify(v.settings));save();go('edition')}}}
+  if(mode==='edition'&&!todayEd()&&!viewing)renderToday();
+}catch(e){}}
+function claudeTask(){return `צור לי משימה מתוזמנת שרצה כל בוקר בשעה 06:30 לפי אזור הזמן שלי, עם ההנחיה הזו:
+
+"קרא עם הכלי db_get את המסמך data/users/${UID}/profile מתוך ה-artifact שה-slug שלו ${SLUG} (הרדיו שלי). בשדה prompt יש הנחיה למהדורת בוקר אישית: בצע אותה במלואה, עם חיפוש ברשת ולפי התאריך האמיתי של היום. אחר כך שמור את המהדורה עם הכלי db_write, פעולת set, בנתיב data/users/${UID}/lists/editions/YYYY-MM-DD (התאריך של היום), עם השדות date (התאריך בפורמט YYYY-MM-DD), text (המהדורה המלאה, במבנה שבהנחיה), source ("claude-scheduled") ו-ts (הזמן הנוכחי במילישניות). אם המסמך כבר קיים, קרא אותו קודם עם db_get ושלח את ה-version שלו כ-ifVersion."`}
+function aiTask(ai){return 'כל בוקר בשעה 06:30, בצע את ההנחיה הבאה (כפעולה מתוזמנת קבועה):\n\n'+buildPrompt(true)}
+function storiesPrompt(){return buildPrompt()+`
+
+חשוב: בפנייה הזו אין לך חיפוש ברשת. אל תכתוב חדשות ואל תמציא אירועים עדכניים. בפתיח כתוב שזו מהדורת סיפורים. בכל תחנה תן 1–2 סיפורים, דמויות או תגליות ותיקים ומבוססים מהתחום, וקישור רק לערך ויקיפדיה שאתה בטוח שקיים.`}
+function firstUrl(t){const m=String(t).match(/https:\/\/[^\s)\]]+/);return m?m[0]:''}
+const INVITE='רוצים רדיו משלכם, עם השם שלכם על הלוחית ומהדורת בוקר רק על מה שמעניין אתכם? בנו אותו כאן:\n'+TOOL_URL+'\n\nהרדיו שלי · © Bareket Studio';
+function shareEdition(ed){const secs=parse(ed.text),who=ed.sample?'הרדיו שלי':plateText();const out=['📻 '+(ed.sample?'מהדורה לדוגמה':'מהדורת הבוקר של '+who)+' · '+fmtDate(ed.date),''];
+  const b=secs.find(x=>x.role==='bottom');if(b&&b.paras[0])out.push(stripMd(b.paras[0]),'');
+  let k=0;secs.filter(x=>x.role==='st').forEach(x=>{out.push('▪ '+x.name);x.items.forEach(it=>{k++;out.push(k+'. '+(it.title?stripMd(it.title):stripMd(it.text).slice(0,90)+'…'))});out.push('')});
+  for(const r of ['fig','con','q']){const x=secs.find(y=>y.role===r);if(x&&x.paras[0]){const t=stripMd(x.paras[0]);out.push(H.he[r]+': '+(t.length>160?t.slice(0,157)+'…':t))}}
+  out.push('','—',INVITE);return out.join('\n')}
+function shareItem(it){const t=stripMd(it.text),u=firstUrl(it.text);return ['📻 מהרדיו של '+(S.settings?.name||'חבר'),'',(it.title?stripMd(it.title)+'\n':'')+(t.length>420?t.slice(0,417)+'…':t),u?'מקור: '+u:'','','—',INVITE].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n')}
+function openShare(text){let box=$('#shareBox');if(!box){box=document.createElement('div');box.id='shareBox';paper.prepend(box)}
+  box.innerHTML=`<div class="sharebox"><b>שיתוף עם חברים</b><p class="meta" style="margin:4px 0 8px">אפשר לערוך את הטקסט לפני השליחה. ההזמנה לבנות רדיו משלהם כבר בפנים.</p><textarea class="in" id="shareTxt" style="min-height:220px;font-size:15px">${esc(text)}</textarea><div class="row"><a class="btn" id="waLink" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">שלח בוואטסאפ</a><button class="btn alt" id="cpShare">העתק לפייסבוק או לכל מקום</button><a class="btn alt sm" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(TOOL_URL)}">פייסבוק</a><button class="btn alt sm" id="closeShare">סגור</button></div><p class="meta" style="margin-top:8px">בפייסבוק: העתיקו קודם, ואז הדביקו את הטקסט בפוסט.</p></div>`;
+  const upd=()=>{$('#waLink').href='https://wa.me/?text='+encodeURIComponent($('#shareTxt').value)};upd();$('#shareTxt').addEventListener('input',upd);box.scrollIntoView({behavior:'smooth',block:'start'})}
+function renderSetup(){
+  const st=draft;
+  const chosen=st.stations.map(s=>s.name);
+  const all=[...new Set([...DEFAULTS,...chosen])];
+  paper.innerHTML=`<h2>${S.settings?'הגדרות הרדיו':'בונים לך רדיו'}</h2><p class="meta">כשתי דקות, ומשם כל בוקר זה רק לחיצה. ההגדרות נשמרות רק בדפדפן שלך.</p><hr class="rule">
+  <label class="lbl" for="fName">איך קוראים לך? (יופיע על הלוחית)</label><input class="in" id="fName" maxlength="18" value="${esc(st.name)}" placeholder="למשל: בועז"><p class="err" id="eName"></p>
+  <span class="lbl">שפת הלוחית</span><div class="seg" id="fPlate"><button data-v="he" class="${st.plateLang==='he'?'act':''}">עברית – "הרדיו של…"</button><button data-v="en" class="${st.plateLang==='en'?'act':''}">English – "RADIO…"</button></div>
+  <div id="enWrap" style="${st.plateLang==='en'?'':'display:none'}"><label class="lbl" for="fNameEn">השם באותיות לועזיות</label><input class="in" id="fNameEn" dir="ltr" maxlength="14" value="${esc(st.nameEn||'')}" placeholder="BOAZ"></div>
+  <span class="lbl">ה-AI שלי (שבו יש לך מנוי)</span><div class="seg" id="fAi">${AIS.map(a=>`<button data-v="${a[0]}" class="${(st.ai||'claude')===a[0]?'act':''}">${a[1]}</button>`).join('')}</div>
+  <label class="lbl" for="fLang">שפת המהדורה וההקראה</label><select class="in" id="fLang">${LANGS.map(l=>`<option value="${l[0]}" ${l[0]===st.lang?'selected':''}>${l[1]}</option>`).join('')}</select>
+  <span class="lbl">אורך המהדורה</span><div class="seg" id="fLen">${[3,7,15].map(n=>`<button data-v="${n}" class="${st.length===n?'act':''}">${n} דקות</button>`).join('')}</div>
+  <span class="lbl" id="topicsLbl" style="font-size:19px;font-family:'Suez One',serif;font-weight:400">הנושאים שלך – הם התחנות ברדיו (2–5)</span><p class="meta" style="margin:-2px 0 8px">לחצו על נושא כדי להוסיף או להסיר אותו, או כתבו נושא משלכם.</p><div class="seg" id="fSt">${all.map(n=>`<button class="tag ${chosen.includes(n)?'act':''}" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div>
+  <div class="row"><input class="in" id="fCustom" maxlength="40" placeholder="תחום משלך, למשל: היסטוריה של כלי הקשה" style="flex:1 1 220px"><button class="btn alt sm" id="addSt">הוסף תחנה</button></div><p class="err" id="eSt"></p>
+  <div id="mixes">${st.stations.map((s,i)=>`<div class="mix"><span>${esc(s.name)}</span><input type="range" min="0" max="2" step="1" value="${s.mix}" data-i="${i}" aria-label="כיוון התחנה ${esc(s.name)}"><small>${MIX[s.mix]}</small></div>`).join('')}</div>
+  <div class="row" style="margin-top:26px"><button class="btn" id="saveSet">שמור והדלק את הרדיו</button>${S.settings?'<button class="btn alt" id="cancelSet">ביטול</button>':'<button class="btn alt" id="demo">הצג מהדורה לדוגמה</button>'}</div>`;
+}
+function previewPlate(){const keep=S.settings;S.settings=Object.assign({},draft,{name:draft.name||'…'});renderRadio();S.settings=keep}
+
+function renderToday(){
+  const ed=todayEd();if(ed){viewing=ed;renderEdition(ed);return}
+  const ai=S.settings.ai||'claude',order=[...AIS.filter(a=>a[0]===ai),...AIS.filter(a=>a[0]!==ai)].filter(a=>a[2]);
+  const links=order.map((a,i)=>`<a class="btn ${i&&a[0]!==ai?'alt':''} sm" style="display:inline-flex;align-items:center;text-decoration:none" href="${a[2]}" target="_blank" rel="noopener">${a[1]}</a>`).join('');
+  paper.innerHTML=`<h2>מהדורת הבוקר</h2><p class="meta">${esc(fmtDate(todayStr()))} · ${esc(plateText())}</p><hr class="rule">
+  ${SAMPLE_FN?`<div class="sharebox" style="margin-bottom:14px"><b>רוצה משהו לשמוע כבר עכשיו?</b><p style="font-family:Heebo,sans-serif;font-size:15px;margin:4px 0 0">מהדורת החדשות של היום עוד לא הגיעה. בינתיים Claude יכול לכתוב לך מיד מהדורה של סיפורים, דמויות ומושגים מהתחנות שלך. היא לא תכלול חדשות של היום.</p><div class="row"><button class="btn" id="writeNow">${writing?'כותב…':'כתוב לי מהדורת סיפורים'}</button></div><p class="err" id="eWrite"></p></div>`:''}
+  <p style="font-family:Heebo,sans-serif">כדי לקבל עכשיו את החדשות של היום, ה-AI שלך כותב את המהדורה עם חיפוש ברשת. שלושה צעדים:</p>
+  <ol class="steps">
+   <li><b>מעתיקים את ההנחיה של היום</b><div class="row"><button class="btn" id="cpPrompt">העתק את ההנחיה</button></div><details><summary>הצג את ההנחיה</summary><textarea class="in" readonly style="min-height:200px;margin-top:8px;font-size:14px">${esc(buildPrompt())}</textarea></details></li>
+   <li><b>מדביקים ב-AI שלך</b><br>ודאו שהחיפוש ברשת פעיל, ובסיום לחצו על כפתור ההעתקה של התשובה.<div class="row">${links}</div></li>
+   <li><b>מדביקים כאן את התשובה</b><textarea class="in" id="pasteBox" placeholder="הדבק כאן את המהדורה שקיבלת" style="margin-top:8px"></textarea><p class="err" id="ePaste"></p><div class="row"><button class="btn" id="broadcast">שדר!</button><button class="btn alt sm" id="pasteClip">הדבק מהלוח</button></div></li>
+  </ol>
+  <hr class="rule"><h3>שידור קבוע: שהמהדורה תגיע לבד</h3>${regularHtml(ai)}`;
+}
+function regularHtml(ai){
+  if(ai==='claude'){if(!UID)return `<p>יש לכם Claude? בגרסה של הרדיו שבתוך Claude משימה מתוזמנת כותבת את המהדורה כל בוקר ושומרת אותה ישר ברדיו, בלי להעתיק ולהדביק. ההגדרות שלכם לא עוברות לשם אוטומטית.</p><div class="row"><a class="btn alt sm" style="display:inline-flex;align-items:center;text-decoration:none" href="${CLAUDE_URL}" target="_blank" rel="noopener">פתח את הרדיו ב-Claude</a></div><p class="meta">בלי Claude: אפשר להעתיק את "ההנחיה הקבועה" ל-Gemini או ל-ChatGPT ולהגדיר שם משימה קבועה.</p><div class="row"><button class="btn sm" id="cpAiTask">העתק הנחיה קבועה</button></div>`;
+    return `<p>פעם אחת בלבד: מעתיקים את הבקשה, מדביקים בשיחה חדשה ב-Claude ומאשרים. מאז, כל בוקר המהדורה נכתבת לבד עם חיפוש ברשת, ומחכה כאן כשמדליקים את הרדיו. ההגדרות שתשנו ברדיו ייכנסו לבד גם למשימה.</p><div class="row"><button class="btn" id="cpTask">העתק בקשה ל-Claude</button><a class="btn alt sm" style="display:inline-flex;align-items:center;text-decoration:none" href="https://claude.ai/new" target="_blank" rel="noopener">פתח את Claude</a></div>`}
+  if(ai==='gemini')return `<p>מעתיקים, מדביקים ב-Gemini ומבקשים להפוך את זה לפעולה מתוזמנת (Scheduled actions, נדרש מנוי Google AI Pro ומעלה). כל בוקר המהדורה תחכה באפליקציה של Gemini, ונשאר רק להעתיק ולהדביק כאן.</p><div class="row"><button class="btn" id="cpAiTask">העתק הנחיה קבועה</button></div>`;
+  if(ai==='chatgpt')return `<p>מעתיקים, מדביקים ב-ChatGPT ומבקשים להפוך את זה למשימה קבועה (Tasks). כל בוקר המהדורה תחכה שם, ונשאר רק להעתיק ולהדביק כאן.</p><div class="row"><button class="btn" id="cpAiTask">העתק הנחיה קבועה</button></div>`;
+  return `<p>אם ל-AI שלך יש משימות מתוזמנות, העתיקו את ההנחיה הקבועה והגדירו אותה שם.</p><div class="row"><button class="btn" id="cpAiTask">העתק הנחיה קבועה</button></div>`;
+}
+function renderDeep(){
+  const ed=viewing||todayEd()||S.editions[0];
+  if(!ed){paper.innerHTML=`<h2>העמקה</h2><hr class="rule"><p>עוד אין מהדורה. כשתהיה, כאן תוכל לבחור פריט ולקבל הנחיה שמעמיקה בו.</p>`;return}
+  const items=itemsOf(parse(ed.text));
+  paper.innerHTML=`<h2>העמקה</h2><p class="meta">מתוך המהדורה של ${esc(fmtDate(ed.date))}</p><hr class="rule"><p style="font-family:Heebo,sans-serif">בוחרים פריט, מעתיקים את הנחיית ההעמקה ומדביקים ב-AI שלכם.</p>
+  ${items.map((it,i)=>`<div class="item"><p><span class="n">${i+1}.</span>${it.title?`<strong>${esc(stripMd(it.title))}</strong> — `:''}${esc(stripMd(it.text).slice(0,140))}…</p><div class="acts"><button data-deep="${i}">העתק הנחיית העמקה</button></div></div>`).join('')}
+  <label class="lbl" for="freeQ">או כתבו בעצמכם על מה לשמוע עוד</label><input class="in" id="freeQ" placeholder="למשל: מה זה בעצם מחשוב קוונטי?"><p class="err" id="eFree"></p><div class="row"><button class="btn" id="cpFree">העתק הנחיה</button></div>`;
+  paper._deep=items;
+}
+function renderArchive(){
+  const list=S.editions;
+  paper.innerHTML=`<h2>ארכיון המהדורות</h2><p class="meta">${list.length?list.length+' מהדורות שמורות בדפדפן הזה':'עוד אין מהדורות שמורות'}</p><hr class="rule"><ul class="arch">${list.map((e,i)=>`<li><span>${esc(fmtDate(e.date))}</span><span class="row" style="margin:0;flex:none"><button class="btn sm" data-open="${i}">פתח</button><button class="btn alt sm" data-del="${i}">מחק</button></span></li>`).join('')}</ul>`;
+}
+
+function go(m){
+  if(m!=='edition')stopSpeak();closePanel();
+  if(!S.settings&&m!=='settings'&&!sample){m='settings'}
+  mode=m;sample=false;
+  if(m==='settings'){draft=JSON.parse(JSON.stringify(S.settings||{name:'',nameEn:'',plateLang:'he',lang:'he',length:7,stations:[],ai:'claude'}));renderSetup()}
+  else if(m==='edition'){viewing=null;renderToday()}
+  else if(m==='deep')renderDeep();
+  else if(m==='archive')renderArchive();
+  renderRadio();
+}
+
+const SAMPLE=`## פתיח
+בוקר טוב! זו מהדורה לדוגמה, כדי שתראו איך הרדיו נשמע. במהדורה האמיתית יהיו כאן החדשות של היום מהתחומים שבחרתם.
+## השורה התחתונה
+הבוקר שני סיפורים על אותות שעוברים מרחקים ענקיים: גשושית שעדיין מדברת איתנו מקצה מערכת השמש, ויצירה בת 300 שנה שחזרה לחיים בזכות הקלטה אחת.
+## תחנה: מדע וחלל
+1. **וויאג'ר 1 עדיין משדרת** — הגשושית של נאס"א שוגרה ב-1977 והיא העצם מעשה ידי אדם הרחוק ביותר מכדור הארץ. האות שלה נחלש מאוד, ובכל זאת צוות קטן ממשיך לקלוט ממנה נתונים. [מקור](https://en.wikipedia.org/wiki/Voyager_1)
+## תחנה: מוזיקה ואמנות
+1. **הקאנון של פכלבל** — נכתב בסוף המאה ה-17 ונשכח כמעט לגמרי. הקלטה של ז'אן-פרנסואה פאיאר בסוף שנות ה-60 הפכה אותו לאחת היצירות המושמעות בעולם, במיוחד בחתונות. [מקור](https://en.wikipedia.org/wiki/Pachelbel%27s_Canon)
+## דמות היום
+הדי למאר הייתה כוכבת קולנוע הוליוודית, אבל בלילות המציאה. ב-1942 רשמה יחד עם המלחין ג'ורג' אנתיל פטנט על "דילוג תדרים", שיטה לשדר אות שקופץ בין תדרים כדי שלא יהיה אפשר לשבש אותו. רק עשורים אחר כך הרעיון קיבל הכרה, והיא נחשבת היום לאחת החלוצות של התקשורת האלחוטית. [מקור](https://en.wikipedia.org/wiki/Hedy_Lamarr)
+## מושג היום
+אפקט הפרפר: שינוי זעיר בנקודת ההתחלה יכול להוביל לתוצאה שונה לגמרי. המטאורולוג אדוארד לורנץ הפך אותו למפורסם בהרצאה מ-1972, ששאלה אם משק כנפי פרפר בברזיל יכול לחולל טורנדו בטקסס. [מקור](https://en.wikipedia.org/wiki/Butterfly_effect)
+## שאלה לסקרנות
+איזה צעד קטן שתעשו היום יכול להיות משק הכנפיים של משהו גדול?
+## סגירה
+זו הייתה מהדורה לדוגמה. בנו את הרדיו שלכם, והמהדורה הבאה תהיה שלכם בלבד.`;
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-k]');if(!t)return;
+  if(t.dataset.k){click();go(t.dataset.k);return}
+  if(t.id==='power'||t.dataset.act==='power'){if(!power)setPower(true);else{offSound();setPower(false)}return}
+  if(t.id==='tune'||t.dataset.act==='tune'){tune(cur+1);return}
+  if(t.id==='editTopics'){click();go('settings');setTimeout(()=>{const l=$('#topicsLbl');if(l)l.scrollIntoView({behavior:'smooth',block:'start'})},60);return}
+  if(t.closest('#stationChips')&&t.dataset.i!=null){tune(+t.dataset.i);return}
+  if(t.dataset.p!=null){const k=+t.dataset.p,n=stations().length;tune(k<n?k+1:0,true);return}
+  if(mode==='settings'||(!S.settings&&!sample)){
+    if(t.closest('#fPlate')){draft.plateLang=t.dataset.v;renderSetup();previewPlate();return}
+    if(t.closest('#fLen')){draft.length=+t.dataset.v;renderSetup();return}
+    if(t.closest('#fAi')){draft.ai=t.dataset.v;renderSetup();return}
+    if(t.closest('#fSt')&&t.dataset.n){const n=t.dataset.n,i=draft.stations.findIndex(s=>s.name===n);if(i>=0)draft.stations.splice(i,1);else{if(draft.stations.length>=5){$('#eSt').textContent='אפשר עד 5 תחנות – הסירו אחת קודם';return}draft.stations.push({name:n,mix:1})}renderSetup();previewPlate();return}
+    if(t.id==='addSt'){const v=$('#fCustom').value.trim();if(!v){$('#eSt').textContent='כתבו שם לתחנה';return}if(draft.stations.length>=5){$('#eSt').textContent='אפשר עד 5 תחנות – הסירו אחת קודם';return}if(!draft.stations.some(s=>s.name===v))draft.stations.push({name:v,mix:1});renderSetup();previewPlate();return}
+    if(t.id==='demo'){sample=true;mode='edition';viewing={date:todayStr(),text:SAMPLE,sample:true};renderEdition(viewing);if(!power)setPower(true);renderRadio();paper.scrollIntoView({behavior:'smooth'});return}
+    if(t.id==='cancelSet'){go('edition');return}
+    if(t.id==='saveSet'){
+      let ok=true;$('#eName').textContent='';$('#eSt').textContent='';
+      if(!draft.name.trim()){$('#eName').textContent='כתבו שם – הוא יופיע על הלוחית';ok=false}
+      if(draft.stations.length<2){$('#eSt').textContent='בחרו לפחות 2 תחנות';ok=false}
+      if(draft.plateLang==='en'&&!(draft.nameEn||'').trim())draft.nameEn=draft.name;
+      if(!ok)return;
+      draft.name=draft.name.trim();draft.ai=draft.ai||'claude';S.settings=draft;save();pushProfile();cur=0;
+      setPower(true);go('edition');paper.scrollIntoView({behavior:'smooth'});return}
+  }
+  if(t.id==='cpPrompt'){copy(buildPrompt());return}
+  if(t.id==='cpTask'){copy(claudeTask());return}
+  if(t.id==='cpAiTask'){copy(aiTask());return}
+  if(t.id==='shareEd'){if(viewing)openShare(shareEdition(viewing));return}
+  if(t.dataset.share){const it=paper._items[+t.dataset.share-1];if(it)openShare(shareItem(it));return}
+  if(t.id==='cpShare'){copy($('#shareTxt').value);return}
+  if(t.id==='closeShare'){const b=$('#shareBox');if(b)b.remove();return}
+  if(t.id==='pasteClip'){(async()=>{try{const v=await navigator.clipboard.readText();if(v){$('#pasteBox').value=v;$('#ePaste').textContent=''}else throw 0}catch(e){$('#pasteBox').focus();$('#ePaste').textContent='כאן אין גישה ללוח. לחיצה ארוכה בתיבה ואז "הדבק"'}})();return}
+  if(t.id==='writeNow'){if(writing||!SAMPLE_FN)return;writing=true;t.textContent='כותב… (כחצי דקה)';$('#eWrite').textContent='';
+    SAMPLE_FN(storiesPrompt(),{modelTier:'default'}).then(r=>{writing=false;const txt=(r&&r.text||'').trim();const secs=parse(txt);if(!txt||!secs.length){$('#eWrite').textContent='לא יצא משהו שאפשר לשדר. נסו שוב.';t.textContent='כתוב לי מהדורת סיפורים';return}
+      const ed=addEdition(txt,'claude-stories');if(!power)setPower(true,true);chime();stage.classList.add('ready');cur=0;renderRadio();viewing=ed;renderEdition(ed)})
+    .catch(e=>{writing=false;const el=$('#eWrite');if(!el)return;t.textContent='כתוב לי מהדורת סיפורים';el.textContent=e&&e.code==='rate_limited'?'יותר מדי בקשות כרגע. נסו שוב עוד מעט.':e&&e.code==='not_granted'?'הכתיבה דרך Claude כבויה כאן.':'משהו השתבש. נסו שוב.';if(e&&e.code==='not_granted')SAMPLE_FN=null});return}
+  if(t.id==='broadcast'){
+    const v=$('#pasteBox').value.trim(),err=$('#ePaste');
+    if(!v){err.textContent='הדביקו קודם את התשובה מה-AI';return}
+    const secs=parse(v);if(!secs.some(s=>s.role==='st'||s.paras.length>1)){err.textContent='לא זיהיתי מבנה של מהדורה. ודאו שהעתקתם את כל התשובה.';return}
+    addEdition(v,'paste');
+    if(!power)setPower(true,true);chime();stage.classList.add('ready');cur=0;renderRadio();viewing=todayEd();renderEdition(viewing);paper.scrollIntoView({behavior:'smooth'});return}
+  if(t.id==='redo'){cloudDel(todayStr());S.editions=S.editions.filter(x=>x.date!==todayStr());save();stage.classList.remove('ready');renderToday();return}
+  if(t.id==='play'){speak();return}
+  if(t.id==='spClose'){if(speaking)stopSpeak();closePanel();return}
+  if(t.id==='spPlay'){if(speaking){stopSpeak();return}const si=$('#stPanel').dataset.si;if(si!=='')speak(+si);return}
+  if(t.dataset.dock){const d=t.dataset.dock;if(d==='up'){window.scrollTo({top:0,behavior:'smooth'});return}if(d==='next'){tune(cur+1);return}if(d==='prev'){tune(cur-1);return}
+    if(d==='play'){if(speaking){stopSpeak();return}if(mode!=='edition'||!viewing){showStation();return}const pn=$('#stPanel');if(!pn.hidden&&pn.dataset.si!=='')speak(+pn.dataset.si);else speak();return}}
+  if(t.dataset.playsec!=null){if(speaking){stopSpeak();return}speak(+t.dataset.playsec);return}
+  if(t.id==='spFrom'){if(speaking){stopSpeak();return}const si=$('#stPanel').dataset.si;if(si!=='')speak(null,+si);return}
+  if(t.dataset.fb){const key=t.dataset.key,a=S.feedback[t.dataset.fb],o=S.feedback[t.dataset.fb==='like'?'less':'like'];const i=a.indexOf(key);if(i>=0)a.splice(i,1);else{a.push(key);const j=o.indexOf(key);if(j>=0)o.splice(j,1)}S.feedback.like=S.feedback.like.slice(-20);S.feedback.less=S.feedback.less.slice(-20);save();pushProfile();t.parentElement.querySelectorAll('[data-fb]').forEach(b=>b.classList.toggle('on',S.feedback[b.dataset.fb].includes(key)));toast(i>=0?'בוטל':'נרשם – המהדורות הבאות יתחשבו בזה');return}
+  if(t.dataset.more){const it=paper._items[+t.dataset.more-1];if(it)copy(deepPrompt(it));return}
+  if(t.dataset.deep!=null){const it=paper._deep[+t.dataset.deep];if(it)copy(deepPrompt(it));return}
+  if(t.id==='cpFree'){const v=$('#freeQ').value.trim();if(!v){$('#eFree').textContent='כתבו נושא קודם';return}copy(deepPrompt({title:'',text:v}));return}
+  if(t.dataset.open!=null){const ed=S.editions[+t.dataset.open];if(ed){mode='edition';viewing=ed;renderEdition(ed);renderRadio()}return}
+  if(t.dataset.del!=null){if(t.dataset.sure){const g=S.editions.splice(+t.dataset.del,1)[0];if(g)cloudDel(g.date);save();renderArchive()}else{t.dataset.sure='1';t.textContent='בטוח?'}return}
+});
+document.addEventListener('input',e=>{
+  const t=e.target;if(t.classList&&t.classList.contains('volr')){S.vol=+t.value;save();document.querySelectorAll('.volr').forEach(r=>{if(r!==t)r.value=t.value});return}if(mode!=='settings')return;
+  if(t.id==='fName'){draft.name=t.value;$('#eName').textContent='';previewPlate()}
+  if(t.id==='fNameEn'){draft.nameEn=t.value;previewPlate()}
+  if(t.id==='fLang')draft.lang=t.value;
+  if(t.id==='fCustom')$('#eSt').textContent='';
+  if(t.id==='freeQ')$('#eFree').textContent='';
+  if(t.type==='range'&&t.dataset.i!=null){draft.stations[+t.dataset.i].mix=+t.value;t.nextElementSibling.textContent=MIX[+t.value]}
+});
+document.addEventListener('change',e=>{const c=e.target;if(c.id==='rate'){S.rate=+c.value;save()}if(c.classList&&c.classList.contains('voicer')){S.voiceSrc=c.value;save();if(speaking)stopSpeak();document.querySelectorAll('.voicer').forEach(r=>{if(r!==c)r.value=c.value});document.querySelectorAll('.vnote').forEach(n=>n.textContent=volNote());const n=$('#volNote');if(n)n.textContent=c.value==='device'?'העוצמה של הקריינית נשלטת מהמחוון כאן.':'בקול של Claude העוצמה נשלטת מכפתורי הטלפון. כדי לשלוט בעוצמה מכאן, בחרו "קול: המכשיר".'}if(e.target.id==='fLang'&&draft)draft.lang=e.target.value});
+document.addEventListener('keydown',e=>{if(e.target.id==='fCustom'&&e.key==='Enter'){e.preventDefault();$('#addSt').click()}});
+if('speechSynthesis' in window)try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+
+if(S.settings){if(!S.settings.ai)S.settings.ai='claude';mode='edition';renderToday();if(todayEd())stage.classList.add('ready')}else go('settings');
+renderRadio();
+initCloud();
+try{const io=new IntersectionObserver(es=>{for(const e of es)$('#dock').classList.toggle('show',!e.isIntersecting)},{threshold:0.15});io.observe(stage)}catch(e){}
+}
+</script>
+</body>
+</html>
