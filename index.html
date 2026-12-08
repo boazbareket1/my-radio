@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://boazbareket1.github.io/my-radio/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<script>(function(){if(!/github\.io$/.test(location.hostname))return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-R1LC6L4T1J';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-R1LC6L4T1J',{anonymize_ip:true});})();</script>
 <meta name="claude:search" content="מהדורת בוקר אישית בתוך רדיו שולחני משנות ה-50: המשתמש בוחר תחנות (תחומי עניין), מקבל הנחיה להעתקה ל-AI שלו, מדביק את התשובה ומקבל מהדורה מעוצבת כדף תוכניות על נייר שמנת, עם הקראה בקול. ממשק רדיו וינטג' מעץ אגוז עם לוחית פליז שעליה שם המשתמש, סקאלת כוונון עם מחוג וקלידי שנהב. דומה לפודקאסט יומי או לניוזלטר בוקר מותאם אישית.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Limelight&family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
@@ -187,13 +188,14 @@ details summary{cursor:pointer;color:#7a6146;font-size:14px;margin-top:8px}
 .foot{text-align:center;padding:26px 16px 34px;font-size:13px;color:var(--soft)}
 .foot b{font-family:'Suez One',serif;font-weight:400}
 </style>
-<footer class="foot"><b>הרדיו שלי</b> · כלי מבית © Bareket Studio</footer>
+<footer class="foot"><b>הרדיו שלי</b> · כלי מבית © Bareket Studio<span id="privNote" hidden><br>נאספת כאן סטטיסטיקת שימוש אנונימית (Google Analytics). השם, הנושאים והמהדורות שלכם נשמרים רק במכשיר שלכם.</span></footer>
 
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='myradio.v1';
+const track=(n,p)=>{try{if(window.gtag)window.gtag('event',n,p||{})}catch(e){}};
 const TOOL_URL='https://boazbareket1.github.io/my-radio/';
 const CLAUDE_URL='https://claude.ai/artifact/2n4UqyiMkfxQM3HnpCAjaV';
 const SLUG='0e63c0c3-8554-4d03-a0e7-2b59fa308236';
@@ -399,7 +401,7 @@ function speakClaude(only,from){
   speaking=true;stage.classList.add('speaking');setPlayLbl();
   TTS.speak(lines).then(()=>{if(my===speakId&&speaking)stopSpeak()}).catch(e=>{if(my!==speakId||!speaking)return;stopSpeak();if(e&&e.code==='rate_limited')toast('רגע, יותר מדי בקשות. נסו שוב עוד מעט');else if(e&&e.code==='not_granted'){TTS=null;toast('הקול של Claude כבוי – אנסה את קול הדפדפן');}else toast('ההקראה נעצרה')});
 }
-function speak(only,from){
+function speak(only,from){if(!speaking)track('listen',{part:only!=null?'section':from!=null?'from_here':'all'});
   if(speaking){stopSpeak();return}
   const dev=('speechSynthesis' in window);if(TTS&&(S.voiceSrc!=='device'||!dev)){speakClaude(only,from);return}
   if(!('speechSynthesis' in window)){toast('כאן אין הקראה. פתחו את הרדיו בתוך Claude או בדפדפן Chrome');return}
@@ -446,7 +448,7 @@ function shareEdition(ed){const secs=parse(ed.text),who=ed.sample?'הרדיו ש
   for(const r of ['fig','con','q']){const x=secs.find(y=>y.role===r);if(x&&x.paras[0]){const t=stripMd(x.paras[0]);out.push(H.he[r]+': '+(t.length>160?t.slice(0,157)+'…':t))}}
   out.push('','—',INVITE);return out.join('\n')}
 function shareItem(it){const t=stripMd(it.text),u=firstUrl(it.text);return ['📻 מהרדיו של '+(S.settings?.name||'חבר'),'',(it.title?stripMd(it.title)+'\n':'')+(t.length>420?t.slice(0,417)+'…':t),u?'מקור: '+u:'','','—',INVITE].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n')}
-function openShare(text){let box=$('#shareBox');if(!box){box=document.createElement('div');box.id='shareBox';paper.prepend(box)}
+function openShare(text){track('share_opened');let box=$('#shareBox');if(!box){box=document.createElement('div');box.id='shareBox';paper.prepend(box)}
   box.innerHTML=`<div class="sharebox"><b>שיתוף עם חברים</b><p class="meta" style="margin:4px 0 8px">אפשר לערוך את הטקסט לפני השליחה. ההזמנה לבנות רדיו משלהם כבר בפנים.</p><textarea class="in" id="shareTxt" style="min-height:220px;font-size:15px">${esc(text)}</textarea><div class="row"><a class="btn" id="waLink" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">שלח בוואטסאפ</a><button class="btn alt" id="cpShare">העתק לפייסבוק או לכל מקום</button><a class="btn alt sm" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(TOOL_URL)}">פייסבוק</a><button class="btn alt sm" id="closeShare">סגור</button></div><p class="meta" style="margin-top:8px">בפייסבוק: העתיקו קודם, ואז הדביקו את הטקסט בפוסט.</p></div>`;
   const upd=()=>{$('#waLink').href='https://wa.me/?text='+encodeURIComponent($('#shareTxt').value)};upd();$('#shareTxt').addEventListener('input',upd);box.scrollIntoView({behavior:'smooth',block:'start'})}
 function renderSetup(){
@@ -544,7 +546,7 @@ document.addEventListener('click',e=>{
     if(t.closest('#fAi')){draft.ai=t.dataset.v;renderSetup();return}
     if(t.closest('#fSt')&&t.dataset.n){const n=t.dataset.n,i=draft.stations.findIndex(s=>s.name===n);if(i>=0)draft.stations.splice(i,1);else{if(draft.stations.length>=5){$('#eSt').textContent='אפשר עד 5 תחנות – הסירו אחת קודם';return}draft.stations.push({name:n,mix:1})}renderSetup();previewPlate();return}
     if(t.id==='addSt'){const v=$('#fCustom').value.trim();if(!v){$('#eSt').textContent='כתבו שם לתחנה';return}if(draft.stations.length>=5){$('#eSt').textContent='אפשר עד 5 תחנות – הסירו אחת קודם';return}if(!draft.stations.some(s=>s.name===v))draft.stations.push({name:v,mix:1});renderSetup();previewPlate();return}
-    if(t.id==='demo'){sample=true;mode='edition';viewing={date:todayStr(),text:SAMPLE,sample:true};renderEdition(viewing);if(!power)setPower(true);renderRadio();paper.scrollIntoView({behavior:'smooth'});return}
+    if(t.id==='demo'){track('sample_viewed');sample=true;mode='edition';viewing={date:todayStr(),text:SAMPLE,sample:true};renderEdition(viewing);if(!power)setPower(true);renderRadio();paper.scrollIntoView({behavior:'smooth'});return}
     if(t.id==='cancelSet'){go('edition');return}
     if(t.id==='saveSet'){
       let ok=true;$('#eName').textContent='';$('#eSt').textContent='';
@@ -552,15 +554,15 @@ document.addEventListener('click',e=>{
       if(draft.stations.length<2){$('#eSt').textContent='בחרו לפחות 2 תחנות';ok=false}
       if(draft.plateLang==='en'&&!(draft.nameEn||'').trim())draft.nameEn=draft.name;
       if(!ok)return;
-      draft.name=draft.name.trim();draft.ai=draft.ai||'claude';S.settings=draft;save();pushProfile();cur=0;
+      const firstTime=!S.settings;draft.name=draft.name.trim();draft.ai=draft.ai||'claude';S.settings=draft;track(firstTime?'radio_built':'settings_saved',{stations:draft.stations.length,ai:draft.ai,length:draft.length});save();pushProfile();cur=0;
       setPower(true);go('edition');paper.scrollIntoView({behavior:'smooth'});return}
   }
-  if(t.id==='cpPrompt'){copy(buildPrompt());return}
+  if(t.id==='cpPrompt'){copy(buildPrompt());track('prompt_copied',{ai:S.settings?.ai||''});return}
   if(t.id==='cpTask'){copy(claudeTask());return}
-  if(t.id==='cpAiTask'){copy(aiTask());return}
+  if(t.id==='cpAiTask'){copy(aiTask());track('regular_prompt_copied',{ai:S.settings?.ai||''});return}
   if(t.id==='shareEd'){if(viewing)openShare(shareEdition(viewing));return}
   if(t.dataset.share){const it=paper._items[+t.dataset.share-1];if(it)openShare(shareItem(it));return}
-  if(t.id==='cpShare'){copy($('#shareTxt').value);return}
+  if(t.id==='cpShare'){copy($('#shareTxt').value);track('share_copied');return}
   if(t.id==='closeShare'){const b=$('#shareBox');if(b)b.remove();return}
   if(t.id==='pasteClip'){(async()=>{try{const v=await navigator.clipboard.readText();if(v){$('#pasteBox').value=v;$('#ePaste').textContent=''}else throw 0}catch(e){$('#pasteBox').focus();$('#ePaste').textContent='כאן אין גישה ללוח. לחיצה ארוכה בתיבה ואז "הדבק"'}})();return}
   if(t.id==='writeNow'){if(writing||!SAMPLE_FN)return;writing=true;t.textContent='כותב… (כחצי דקה)';$('#eWrite').textContent='';
@@ -571,7 +573,7 @@ document.addEventListener('click',e=>{
     const v=$('#pasteBox').value.trim(),err=$('#ePaste');
     if(!v){err.textContent='הדביקו קודם את התשובה מה-AI';return}
     const secs=parse(v);if(!secs.some(s=>s.role==='st'||s.paras.length>1)){err.textContent='לא זיהיתי מבנה של מהדורה. ודאו שהעתקתם את כל התשובה.';return}
-    addEdition(v,'paste');
+    addEdition(v,'paste');track('edition_broadcast',{ai:S.settings.ai||''});
     if(!power)setPower(true,true);chime();stage.classList.add('ready');cur=0;renderRadio();viewing=todayEd();renderEdition(viewing);paper.scrollIntoView({behavior:'smooth'});return}
   if(t.id==='redo'){cloudDel(todayStr());S.editions=S.editions.filter(x=>x.date!==todayStr());save();stage.classList.remove('ready');renderToday();return}
   if(t.id==='play'){speak();return}
@@ -604,6 +606,8 @@ if('speechSynthesis' in window)try{speechSynthesis.getVoices();speechSynthesis.o
 if(S.settings){if(!S.settings.ai)S.settings.ai='claude';mode='edition';renderToday();if(todayEd())stage.classList.add('ready')}else go('settings');
 renderRadio();
 initCloud();
+if(/github\.io$/.test(location.hostname)){const pn=$('#privNote');if(pn)pn.hidden=false}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.href;if(h.includes('wa.me'))track('share_whatsapp');else if(h.includes('facebook.com/sharer'))track('share_facebook');else if(h.includes('claude.ai/artifact'))track('open_claude_version');else if(/claude\.ai|chatgpt\.com|gemini\.google/.test(h))track('open_ai',{to:a.textContent.trim()})},true);
 try{const io=new IntersectionObserver(es=>{for(const e of es)$('#dock').classList.toggle('show',!e.isIntersecting)},{threshold:0.15});io.observe(stage)}catch(e){}
 }
 </script>
