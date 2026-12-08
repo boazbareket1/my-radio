@@ -392,6 +392,15 @@ function narration(secs){
 function voiceFor(code){const vs=speechSynthesis.getVoices();const base=code.split('-')[0];return vs.find(v=>v.lang===code)||vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(base))||vs.find(v=>base==='he'&&/^iw/i.test(v.lang))||null}
 function stopSpeak(){speakId++;speaking=false;const sp=$('#spPlay');if(sp)sp.textContent='▶ התחנה';const sf=$('#spFrom');if(sf){sf.textContent='▶ מכאן והלאה';sf.style.display=''}document.querySelectorAll('.secplay').forEach(b=>b.textContent='▶');const dp=$('#dockPlay');if(dp)dp.textContent='▶';try{speechSynthesis.cancel()}catch(e){}try{TTS&&TTS.stop()}catch(e){}stage.classList.remove('speaking');document.querySelectorAll('.sec.now').forEach(e=>e.classList.remove('now'));const b=$('#play');if(b)b.textContent='▶ האזנה לכל המהדורה'}
 function setPlayLbl(){const b=$('#play');if(b)b.textContent='■ עצור הקראה';const sp=$('#spPlay');if(sp)sp.textContent='■ עצור';const sf=$('#spFrom');if(sf)sf.style.display='none';document.querySelectorAll('.secplay').forEach(b=>b.textContent='■');const dp=$('#dockPlay');if(dp)dp.textContent='■'}
+function showNoVoice(){
+  const inClaude=!!(window.claude&&window.claude.use);
+  let box=$('#noVoiceBox');if(!box){box=document.createElement('div');box.id='noVoiceBox';box.className='sharebox';const pn=$('#stPanel');(pn&&!pn.hidden?pn.querySelector('.sp-body'):paper).prepend(box)}
+  const a=(h,t,alt)=>`<a class="btn ${alt?'alt ':''}sm" style="display:inline-flex;align-items:center;text-decoration:none" href="${h}" target="_blank" rel="noopener">${t}</a>`;
+  box.innerHTML=inClaude
+    ?`<b>בתצוגה הזו אין הקראה</b><p style="margin:6px 0 0;font-size:15px">כדי להאזין, פתחו את הרדיו בדפדפן של הטלפון או המחשב. שם הוא מקריא בקול של המכשיר.</p><div class="row">${a(TOOL_URL,'פתח את הרדיו בדפדפן')}<button class="btn alt sm" id="nvClose">סגור</button></div><p class="meta" style="margin-top:8px">שימו לב: בדפדפן תצטרכו לבחור שוב שם ונושאים, כי שם הרדיו נשמר בנפרד.</p>`
+    :`<b>הדפדפן הזה לא יודע להקריא</b><p style="margin:6px 0 0;font-size:15px">זה קורה בדרך כלל כשהקישור נפתח מתוך וואטסאפ, פייסבוק או אינסטגרם. פתחו אותו בדפדפן רגיל:</p><ol style="margin:8px 0 0;padding-inline-start:20px;font-size:15px"><li>לוחצים על ⋮ או על ⋯ בפינת המסך.</li><li>בוחרים "פתח בדפדפן", "Open in Chrome" או "פתח ב-Safari".</li></ol><div class="row"><button class="btn sm" id="nvCopy">העתק את הקישור</button>${a(CLAUDE_URL,'יש לי Claude: פתח בגרסת Claude',true)}<button class="btn alt sm" id="nvClose">סגור</button></div>`;
+  box.scrollIntoView({behavior:'smooth',block:'center'});track('no_voice',{inClaude});
+}
 function hl(p){if(!p)return;document.querySelectorAll('.sec.now').forEach(e=>e.classList.remove('now'));const el=document.querySelector(`.sec[data-si="${p.si}"]`);if(el){el.classList.add('now');if($('#stPanel').hidden)el.scrollIntoView({behavior:'smooth',block:'center'})}const stI=p.role==='st'?stations().indexOf(p.name):-1;const nc=stI>=0?stI+1:(p.role==='open'?0:cur);if(nc!==cur){cur=nc;renderRadio()}}
 function speakClaude(only,from){
   if(!power)setPower(true,true);
@@ -404,7 +413,7 @@ function speakClaude(only,from){
 function speak(only,from){if(!speaking)track('listen',{part:only!=null?'section':from!=null?'from_here':'all'});
   if(speaking){stopSpeak();return}
   const dev=('speechSynthesis' in window);if(TTS&&(S.voiceSrc!=='device'||!dev)){speakClaude(only,from);return}
-  if(!('speechSynthesis' in window)){toast('כאן אין הקראה. פתחו את הרדיו בתוך Claude או בדפדפן Chrome');return}
+  if(!('speechSynthesis' in window)){showNoVoice();return}
   if(!power)setPower(true,true);
   let parts=narration(paper._secs||[]);if(only!=null)parts=parts.filter(p=>p.si===only);else if(from!=null)parts=parts.filter(p=>p.si>=from||p.si<0);const my=++speakId,code=langInfo()[2],v=voiceFor(code),rate=+(S.rate||1);
   if(!v&&code.startsWith('he'))toast('לא נמצא במכשיר קול בעברית – ייתכן שההקראה תישמע משובשת');
@@ -577,6 +586,8 @@ document.addEventListener('click',e=>{
     if(!power)setPower(true,true);chime();stage.classList.add('ready');cur=0;renderRadio();viewing=todayEd();renderEdition(viewing);paper.scrollIntoView({behavior:'smooth'});return}
   if(t.id==='redo'){cloudDel(todayStr());S.editions=S.editions.filter(x=>x.date!==todayStr());save();stage.classList.remove('ready');renderToday();return}
   if(t.id==='play'){speak();return}
+  if(t.id==='nvClose'){const b=$('#noVoiceBox');if(b)b.remove();return}
+  if(t.id==='nvCopy'){copy(TOOL_URL);return}
   if(t.id==='spClose'){if(speaking)stopSpeak();closePanel();return}
   if(t.id==='spPlay'){if(speaking){stopSpeak();return}const si=$('#stPanel').dataset.si;if(si!=='')speak(+si);return}
   if(t.dataset.dock){const d=t.dataset.dock;if(d==='up'){window.scrollTo({top:0,behavior:'smooth'});return}if(d==='next'){tune(cur+1);return}if(d==='prev'){tune(cur-1);return}
