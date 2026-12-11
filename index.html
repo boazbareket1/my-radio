@@ -166,6 +166,7 @@ textarea.in{min-height:150px;font-family:'Frank Ruhl Libre',serif}
 .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .acts button{min-height:34px;padding:0 10px;border-radius:17px;border:1px solid #d6c6a6;background:#fffaf0;color:#5a4329;font-size:13px}
 .acts button.on{background:#e7f0ec;border-color:#2f7c7c;color:#1d5a5a}
+.readnote{margin:12px 0 0;font-family:Heebo,sans-serif;font-size:15px;color:#5a4329;background:#f1e6cf;border-radius:8px;padding:8px 12px}
 .player{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:12px;padding:12px;border:1px solid #d6c6a6;border-radius:8px;background:#fffaf0;font-family:Heebo,sans-serif}
 .pl-c{display:flex;align-items:center;gap:6px;font-size:14px;color:#5a4329}
 .pl-c input[type=range]{width:110px;accent-color:#6B4226}
@@ -353,6 +354,7 @@ function renderEdition(ed){
   const secs=parse(ed.text),he=true;let stIdx=-1,k=0;
   const name=S.settings?.name||'';
   let h=`${ed.sample?'<span class="sample">מהדורה לדוגמה – כך תיראה המהדורה שלך</span>':''}<h2>מהדורת הבוקר</h2><p class="meta">${esc(fmtDate(ed.date))} · ${esc(ed.sample?'הרדיו שלי':plateText())}</p>
+  <p class="readnote">📰 מעדיפים לקרוא? המהדורה כתובה כאן למטה, ואפשר לקרוא אותה כמו כתבה בעיתון. רוצים לשמוע? לחצו ▶.</p>
   <div class="player"><button class="btn" id="play">${speaking?'■ עצור הקראה':'▶ האזנה לכל המהדורה'}</button>
   <label class="pl-c">עוצמה<input type="range" id="vol" class="volr" min="0" max="1" step="0.05" value="${S.vol??.6}"></label>
   <label class="pl-c">קצב<select class="in" id="rate" style="width:auto;min-height:40px">${[['.85','רגוע'],['1','רגיל'],['1.15','מהיר']].map(o=>`<option value="${o[0]}" ${String(S.rate??1)===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label>
