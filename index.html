@@ -220,7 +220,7 @@ const actx=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)(
 function noise(dur,freq,q,vol){const a=actx();if(!a)return;const b=a.createBuffer(1,a.sampleRate*dur,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=freq;f.Q.value=q;const g=a.createGain();g.gain.setValueAtTime(vol,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+dur);s.connect(f).connect(g).connect(a.destination);s.start()}
 function mclick(at,vol){const a=actx();if(!a)return;const sr=a.sampleRate,len=Math.floor(sr*.03),b=a.createBuffer(1,len,sr),x=b.getChannelData(0);
   for(let i=0;i<len;i++){const t=i/sr;x[i]=(Math.random()*2-1)*Math.exp(-t*900)*.7+Math.sin(2*Math.PI*190*t)*Math.exp(-t*170)*.5}
-  const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=120;const g=a.createGain();g.gain.value=(vol||.22)*(S.vol??.9);s.connect(f).connect(g).connect(a.destination);s.start(a.currentTime+(at||0))}
+  const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=120;const g=a.createGain();g.gain.value=(vol||.22)*(S.vol??.6);s.connect(f).connect(g).connect(a.destination);s.start(a.currentTime+(at||0))}
 function whistle(at,d){const a=actx();if(!a)return;const t=a.currentTime+at,o=a.createOscillator(),g=a.createGain();o.type='sine';
   o.frequency.setValueAtTime(820,t);o.frequency.exponentialRampToValueAtTime(70,t+d*.5);o.frequency.exponentialRampToValueAtTime(420,t+d*.85);
   const l=a.createOscillator(),lg=a.createGain();l.frequency.value=4;lg.gain.value=6;l.connect(lg).connect(o.frequency);
@@ -233,7 +233,7 @@ function hum(at,d,up){const a=actx();if(!a)return;const t=a.currentTime+at,o=a.c
   o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)}
 const SND={};['on','tune1','tune2','tune3','tune4','tune5','off'].forEach(k=>{try{const au=new Audio('snd/'+k+'.mp3');au.preload='auto';SND[k]=au}catch(e){}});
 let curAu=null,lastTune='';
-function play(k,fb){const src=SND[k];if(!src){fb&&fb();return}try{const au=src.cloneNode();au.volume=(k==='click'?.5:.55)*(S.vol??.9);if(k!=='click'&&curAu){try{curAu.pause()}catch(e){}}if(k!=='click')curAu=au;const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{fb&&fb()})}catch(e){fb&&fb()}}
+function play(k,fb){const src=SND[k];if(!src){fb&&fb();return}try{const au=src.cloneNode();au.volume=(k==='click'?.5:.55)*(S.vol??.6);if(k!=='click'&&curAu){try{curAu.pause()}catch(e){}}if(k!=='click')curAu=au;const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{fb&&fb()})}catch(e){fb&&fb()}}
 const click=()=>mclick(0,.2);
 const staticS=()=>{mclick(0,.16);mclick(.07,.13);mclick(.14,.1);setTimeout(()=>{let k;do{k='tune'+(1+Math.floor(Math.random()*5))}while(k===lastTune);lastTune=k;play(k)},120)};
 const chime=()=>{mclick(0,.24);setTimeout(()=>play('on'),90)};
@@ -279,7 +279,7 @@ function showStation(){
   if(speaking&&el){const si=+el.dataset.si;stopSpeak();setTimeout(()=>speak(si),150)}
 }
 function volNote(){return TTS&&S.voiceSrc!=='device'?'בקול Claude העוצמה נקבעת בכפתורי הטלפון':''}
-function spVol(){const both=TTS&&('speechSynthesis' in window);return `<div class="sp-vol"><label class="pl-c">עוצמה<input type="range" class="volr" min="0" max="1" step="0.05" value="${S.vol??.9}" aria-label="עוצמה"></label>${both?`<label class="pl-c">קול<select class="in voicer" style="width:auto;min-height:36px;padding:4px 8px"><option value="claude" ${S.voiceSrc!=='device'?'selected':''}>Claude</option><option value="device" ${S.voiceSrc==='device'?'selected':''}>המכשיר</option></select></label>`:''}<span class="vnote">${volNote()}</span></div>`}
+function spVol(){const both=TTS&&('speechSynthesis' in window);return `<div class="sp-vol"><label class="pl-c">עוצמה<input type="range" class="volr" min="0" max="1" step="0.05" value="${S.vol??.6}" aria-label="עוצמה"></label>${both?`<label class="pl-c">קול<select class="in voicer" style="width:auto;min-height:36px;padding:4px 8px"><option value="claude" ${S.voiceSrc!=='device'?'selected':''}>Claude</option><option value="device" ${S.voiceSrc==='device'?'selected':''}>המכשיר</option></select></label>`:''}${narrSel()}<span class="vnote">${volNote()}</span></div>`}
 function closePanel(){const pn=$('#stPanel');pn.hidden=true;pn.innerHTML='';document.querySelectorAll('.sec.tuned').forEach(e=>e.classList.remove('tuned'))}
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const todayEd=()=>S.editions.find(e=>e.date===todayStr());
@@ -354,9 +354,10 @@ function renderEdition(ed){
   const name=S.settings?.name||'';
   let h=`${ed.sample?'<span class="sample">מהדורה לדוגמה – כך תיראה המהדורה שלך</span>':''}<h2>מהדורת הבוקר</h2><p class="meta">${esc(fmtDate(ed.date))} · ${esc(ed.sample?'הרדיו שלי':plateText())}</p>
   <div class="player"><button class="btn" id="play">${speaking?'■ עצור הקראה':'▶ האזנה לכל המהדורה'}</button>
-  <label class="pl-c">עוצמה<input type="range" id="vol" class="volr" min="0" max="1" step="0.05" value="${S.vol??.9}"></label>
+  <label class="pl-c">עוצמה<input type="range" id="vol" class="volr" min="0" max="1" step="0.05" value="${S.vol??.6}"></label>
   <label class="pl-c">קצב<select class="in" id="rate" style="width:auto;min-height:40px">${[['.85','רגוע'],['1','רגיל'],['1.15','מהיר']].map(o=>`<option value="${o[0]}" ${String(S.rate??1)===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label>
   ${TTS&&('speechSynthesis' in window)?`<label class="pl-c">קול<select class="in voicer" id="voiceSrc" style="width:auto;min-height:40px"><option value="claude" ${S.voiceSrc!=='device'?'selected':''}>Claude</option><option value="device" ${S.voiceSrc==='device'?'selected':''}>המכשיר</option></select></label>`:''}
+  ${narrSel()}
   <p class="meta" id="volNote" style="margin:0;width:100%">${TTS&&S.voiceSrc!=='device'?'בקול של Claude העוצמה נשלטת מכפתורי הטלפון. כדי לשלוט בעוצמה מכאן, בחרו "קול: המכשיר".':'פעם אחת ▶ מקריא את כל המהדורה ברצף, ולחיצה נוספת עוצרת.'}</p></div>
   <div class="row"><button class="btn alt" id="shareEd">שתף עם חברים</button>${ed.sample||ed!==todayEd()?'':'<button class="btn alt sm" id="redo">הדבק מהדורה אחרת</button>'}</div><hr class="rule">`;
   if(!secs.length)h+='<p>לא הצלחתי לקרוא את המהדורה.</p>';
@@ -389,7 +390,11 @@ function narration(secs){
   if(st.name)out.push({si:-1,lines:[he?`זה היה ${plateText()}. כלי מבית סטודיו ברקת.`:`This was ${plateText()}. A tool by Bareket Studio.`]});
   return out;
 }
-function voiceFor(code){const vs=speechSynthesis.getVoices();const base=code.split('-')[0];return vs.find(v=>v.lang===code)||vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(base))||vs.find(v=>base==='he'&&/^iw/i.test(v.lang))||null}
+function devVoices(){try{if(!('speechSynthesis' in window))return[];const base=langInfo()[2].split('-')[0];return speechSynthesis.getVoices().filter(v=>v.lang&&(v.lang.toLowerCase().startsWith(base)||(base==='he'&&/^iw/i.test(v.lang))))}catch(e){return[]}}
+function narrOpts(){const vs=devVoices();return vs.map(v=>`<option value="${esc(v.name)}" ${v.name===S.voiceName?'selected':''}>${esc(v.name.replace(/\s*\(.*\)\s*$/,'').slice(0,28))}</option>`).join('')}
+function narrSel(){const vs=devVoices();const hide=(TTS&&S.voiceSrc!=='device')||vs.length<2;return `<label class="pl-c narrw" style="${hide?'display:none':''}">קריין<select class="in narr" style="width:auto;max-width:170px;min-height:36px;padding:4px 8px" aria-label="בחירת קריין">${narrOpts()}</select></label>`}
+function syncNarr(){const vs=devVoices(),hide=(TTS&&S.voiceSrc!=='device')||vs.length<2;document.querySelectorAll('.narrw').forEach(w=>{w.style.display=hide?'none':'';const sel=w.querySelector('.narr');if(sel&&sel.options.length!==vs.length)sel.innerHTML=narrOpts()})}
+function voiceFor(code){const vs=speechSynthesis.getVoices();const base=code.split('-')[0];const pick=S.voiceName&&devVoices().find(v=>v.name===S.voiceName);if(pick)return pick;return vs.find(v=>v.lang===code)||vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(base))||vs.find(v=>base==='he'&&/^iw/i.test(v.lang))||null}
 function stopSpeak(){speakId++;speaking=false;const sp=$('#spPlay');if(sp)sp.textContent='▶ התחנה';const sf=$('#spFrom');if(sf){sf.textContent='▶ מכאן והלאה';sf.style.display=''}document.querySelectorAll('.secplay').forEach(b=>b.textContent='▶');const dp=$('#dockPlay');if(dp)dp.textContent='▶';try{speechSynthesis.cancel()}catch(e){}try{TTS&&TTS.stop()}catch(e){}stage.classList.remove('speaking');document.querySelectorAll('.sec.now').forEach(e=>e.classList.remove('now'));const b=$('#play');if(b)b.textContent='▶ האזנה לכל המהדורה'}
 function setPlayLbl(){const b=$('#play');if(b)b.textContent='■ עצור הקראה';const sp=$('#spPlay');if(sp)sp.textContent='■ עצור';const sf=$('#spFrom');if(sf)sf.style.display='none';document.querySelectorAll('.secplay').forEach(b=>b.textContent='■');const dp=$('#dockPlay');if(dp)dp.textContent='■'}
 function showNoVoice(){
@@ -422,7 +427,7 @@ function speak(only,from){if(!speaking)track('listen',{part:only!=null?'section'
   let i=0;
   const next=()=>{if(!speaking||my!==speakId)return;if(i>=q.length){stopSpeak();return}const u=q[i++];
     if(u.first)hl(u.p);
-    const ut=new SpeechSynthesisUtterance(u.t);ut.lang=v?v.lang:code;if(v)ut.voice=v;ut.rate=rate;ut.volume=S.vol??.9;ut.onend=next;ut.onerror=next;speechSynthesis.speak(ut)};
+    const ut=new SpeechSynthesisUtterance(u.t);ut.lang=v?v.lang:code;if(v)ut.voice=v;ut.rate=rate;ut.volume=S.vol??.6;ut.onend=next;ut.onerror=next;speechSynthesis.speak(ut)};
   try{speechSynthesis.cancel()}catch(e){}next();
 }
 
@@ -610,9 +615,9 @@ document.addEventListener('input',e=>{
   if(t.id==='freeQ')$('#eFree').textContent='';
   if(t.type==='range'&&t.dataset.i!=null){draft.stations[+t.dataset.i].mix=+t.value;t.nextElementSibling.textContent=MIX[+t.value]}
 });
-document.addEventListener('change',e=>{const c=e.target;if(c.id==='rate'){S.rate=+c.value;save()}if(c.classList&&c.classList.contains('voicer')){S.voiceSrc=c.value;save();if(speaking)stopSpeak();document.querySelectorAll('.voicer').forEach(r=>{if(r!==c)r.value=c.value});document.querySelectorAll('.vnote').forEach(n=>n.textContent=volNote());const n=$('#volNote');if(n)n.textContent=c.value==='device'?'העוצמה של הקריינית נשלטת מהמחוון כאן.':'בקול של Claude העוצמה נשלטת מכפתורי הטלפון. כדי לשלוט בעוצמה מכאן, בחרו "קול: המכשיר".'}if(e.target.id==='fLang'&&draft)draft.lang=e.target.value});
+document.addEventListener('change',e=>{const c=e.target;if(c.id==='rate'){S.rate=+c.value;save()}if(c.classList&&c.classList.contains('narr')){S.voiceName=c.value;save();if(speaking)stopSpeak();document.querySelectorAll('.narr').forEach(r=>{if(r!==c)r.value=c.value});try{const v=devVoices().find(x=>x.name===c.value);speechSynthesis.cancel();const u=new SpeechSynthesisUtterance((S.settings?.lang||'he')==='he'?'שלום, ככה אני נשמע בתור הקריין של הרדיו שלך.':'Hello, this is how I sound as your radio narrator.');if(v){u.voice=v;u.lang=v.lang}u.rate=+(S.rate||1);u.volume=S.vol??.6;speechSynthesis.speak(u)}catch(err){}toast('הקריין נבחר')}if(c.classList&&c.classList.contains('voicer')){S.voiceSrc=c.value;save();if(speaking)stopSpeak();document.querySelectorAll('.voicer').forEach(r=>{if(r!==c)r.value=c.value});document.querySelectorAll('.vnote').forEach(n=>n.textContent=volNote());syncNarr();const n=$('#volNote');if(n)n.textContent=c.value==='device'?'העוצמה של הקריינית נשלטת מהמחוון כאן.':'בקול של Claude העוצמה נשלטת מכפתורי הטלפון. כדי לשלוט בעוצמה מכאן, בחרו "קול: המכשיר".'}if(e.target.id==='fLang'&&draft)draft.lang=e.target.value});
 document.addEventListener('keydown',e=>{if(e.target.id==='fCustom'&&e.key==='Enter'){e.preventDefault();$('#addSt').click()}});
-if('speechSynthesis' in window)try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+if('speechSynthesis' in window)try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{syncNarr()}}catch(e){}
 
 if(S.settings){if(!S.settings.ai)S.settings.ai='claude';mode='edition';renderToday();if(todayEd())stage.classList.add('ready')}else go('settings');
 renderRadio();
