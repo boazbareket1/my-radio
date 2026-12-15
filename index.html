@@ -189,7 +189,7 @@ details summary{cursor:pointer;color:#7a6146;font-size:14px;margin-top:8px}
 .foot{text-align:center;padding:26px 16px 34px;font-size:13px;color:var(--soft)}
 .foot b{font-family:'Suez One',serif;font-weight:400}
 </style>
-<footer class="foot"><b>הרדיו שלי</b> · כלי מבית © Bareket Studio<span id="privNote" hidden><br>נאספת כאן סטטיסטיקת שימוש אנונימית (Google Analytics). השם, הנושאים והמהדורות שלכם נשמרים רק במכשיר שלכם.</span></footer>
+<footer class="foot"><b>הרדיו שלי</b> · כלי מבית © Bareket Studio<br><a href="https://whatsapp.com/channel/0029VbEdWZRL7UVX30426i3o" target="_blank" rel="noopener" style="color:inherit">🛠️ להתעדכן בכלים חדשים: הערוץ של סטודיו ברקת בוואטסאפ</a><span id="privNote" hidden><br>נאספת כאן סטטיסטיקת שימוש אנונימית (Google Analytics). השם, הנושאים והמהדורות שלכם נשמרים רק במכשיר שלכם.</span></footer>
 
 <script>
 {
@@ -198,6 +198,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const KEY='myradio.v1';
 const track=(n,p)=>{try{if(window.gtag)window.gtag('event',n,p||{})}catch(e){}};
 const TOOL_URL='https://boazbareket1.github.io/my-radio/';
+const CHANNEL_URL='https://whatsapp.com/channel/0029VbEdWZRL7UVX30426i3o';
 const CLAUDE_URL='https://claude.ai/artifact/2n4UqyiMkfxQM3HnpCAjaV';
 const SLUG='0e63c0c3-8554-4d03-a0e7-2b59fa308236';
 const AIS=[['claude','Claude','https://claude.ai/new'],['gemini','Gemini','https://gemini.google.com/app'],['chatgpt','ChatGPT','https://chatgpt.com/'],['other','אחר',''],['none','אין לי','']];
@@ -457,7 +458,7 @@ function storiesPrompt(){return buildPrompt()+`
 
 חשוב: בפנייה הזו אין לך חיפוש ברשת. אל תכתוב חדשות ואל תמציא אירועים עדכניים. בפתיח כתוב שזו מהדורת סיפורים. בכל תחנה תן 1–2 סיפורים, דמויות או תגליות ותיקים ומבוססים מהתחום, וקישור רק לערך ויקיפדיה שאתה בטוח שקיים.`}
 function firstUrl(t){const m=String(t).match(/https:\/\/[^\s)\]]+/);return m?m[0]:''}
-const INVITE='רוצים רדיו משלכם, עם השם שלכם על הלוחית ומהדורת בוקר רק על מה שמעניין אתכם? בנו אותו כאן:\n'+TOOL_URL+'\n\nהרדיו שלי · © Bareket Studio';
+const INVITE='רוצים רדיו משלכם, עם השם שלכם על הלוחית ומהדורת בוקר רק על מה שמעניין אתכם? בנו אותו כאן:\n'+TOOL_URL+'\n\n🛠️ רוצים להתעדכן בכלים חדשים שלי? הצטרפו לערוץ:\n'+CHANNEL_URL+'\n\nהרדיו שלי · © Bareket Studio';
 function shareEdition(ed){const secs=parse(ed.text),who=ed.sample?'הרדיו שלי':plateText();const out=['📻 '+(ed.sample?'מהדורה לדוגמה':'מהדורת הבוקר של '+who)+' · '+fmtDate(ed.date),''];
   const b=secs.find(x=>x.role==='bottom');if(b&&b.paras[0])out.push(stripMd(b.paras[0]),'');
   let k=0;secs.filter(x=>x.role==='st').forEach(x=>{out.push('▪ '+x.name);x.items.forEach(it=>{k++;out.push(k+'. '+(it.title?stripMd(it.title):stripMd(it.text).slice(0,90)+'…'))});out.push('')});
@@ -655,7 +656,7 @@ if(S.settings){if(!S.settings.ai)S.settings.ai='claude';mode='edition';renderTod
 renderRadio();
 initCloud();
 if(/github\.io$/.test(location.hostname)){const pn=$('#privNote');if(pn)pn.hidden=false}
-document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.href;if(h.includes('wa.me'))track('share_whatsapp');else if(h.includes('facebook.com/sharer'))track('share_facebook');else if(h.includes('claude.ai/artifact'))track('open_claude_version');else if(/claude\.ai|chatgpt\.com|gemini\.google/.test(h))track('open_ai',{to:a.textContent.trim()})},true);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.href;if(h.includes('wa.me'))track('share_whatsapp');else if(h.includes('facebook.com/sharer'))track('share_facebook');else if(h.includes('claude.ai/artifact'))track('open_claude_version');else if(h.includes('whatsapp.com/channel'))track('join_channel');else if(/claude\.ai|chatgpt\.com|gemini\.google/.test(h))track('open_ai',{to:a.textContent.trim()})},true);
 try{const io=new IntersectionObserver(es=>{for(const e of es)$('#dock').classList.toggle('show',!e.isIntersecting)},{threshold:0.15});io.observe(stage)}catch(e){}
 }
 </script>
