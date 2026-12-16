@@ -270,11 +270,13 @@ function tune(i,q){if(!power){setPower(true)}const n=dialStops().length;cur=((i%
 
 const norm=x=>String(x||'').replace(/[\s\-–—"'״׳.,]/g,'').toLowerCase();
 function showStation(){
-  if(mode!=='edition'){stopSpeak();mode='edition';sample=false;viewing=null;renderToday();renderRadio()}
+  if(mode!=='edition'&&S.settings){stopSpeak();mode='edition';sample=false;viewing=null;renderToday();renderRadio()}
   const pn=$('#stPanel'),name=cur===0?'בוקר טוב':(stations()[cur-1]||'');
   document.querySelectorAll('.sec.tuned').forEach(e=>e.classList.remove('tuned'));
   let el=null;if(viewing){if(cur===0)el=document.querySelector('.sec[data-si="0"]');else{const n=norm(name);el=[...document.querySelectorAll('.sec[data-name]')].find(e=>{const m=norm(e.dataset.name);return m&&(m===n||m.includes(n)||n.includes(m))})}}
-  let body;if(!viewing)body='<p>עוד אין מהדורה היום. התוכן של התחנה יופיע כאן כשהמהדורה תגיע.</p>';else if(!el)body='<p>בתחנה הזו אין פריטים במהדורה הזו.</p>';else{const c=el.cloneNode(true);const h=c.querySelector('h3');if(h)h.remove();body=c.innerHTML;el.classList.add('tuned')}
+  let body;if(!viewing)body=!S.settings
+    ?`<p><b>📻 כמעט מוכן!</b> הרדיו עוד לא יודע מה מעניין אותך. ממלאים למטה שם ובוחרים נושאים (כשתי דקות), ומקבלים מהדורה ראשונה.</p><div class="row"><button class="btn sm" id="goSetup">לבחירת הנושאים ↓</button><button class="btn alt sm" id="spDemo">שמע מהדורה לדוגמה</button></div>`
+    :`<p><b>📻 הרדיו שלך מוכן, ועכשיו צריך את המהדורה של היום.</b> היא נכתבת ע"י ה-AI שלך, וההוראות מחכות למטה, בשלושה צעדים קצרים.</p><div class="row"><button class="btn sm" id="goSteps">לקבלת המהדורה ↓</button><button class="btn alt sm" id="spDemo">שמע מהדורה לדוגמה</button></div>`;else if(!el)body='<p>בתחנה הזו אין פריטים במהדורה הזו.</p>';else{const c=el.cloneNode(true);const h=c.querySelector('h3');if(h)h.remove();body=c.innerHTML;el.classList.add('tuned')}
   pn.dataset.si=el?el.dataset.si:'';
   pn.innerHTML=`<div class="sp-head"><b>${esc(name)}</b>${el?`<button id="spPlay">${speaking?'■ עצור':'▶ התחנה'}</button><button id="spFrom" style="${speaking?'display:none':''}">▶ מכאן והלאה</button>`:''}<button id="spClose" aria-label="סגירה">✕</button></div>${el?spVol():''}<div class="sp-body">${body}</div>`;
   pn.hidden=false;pn.scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -580,7 +582,10 @@ const SAMPLE=`## פתיח
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,[data-k]');if(!t)return;
   if(t.dataset.k){click();go(t.dataset.k);return}
-  if(t.id==='power'||t.dataset.act==='power'){if(!power)setPower(true);else{offSound();setPower(false)}return}
+  if(t.id==='power'||t.dataset.act==='power'){if(!power){setPower(true);if(!viewing)showStation()}else{offSound();setPower(false)}return}
+  if(t.id==='goSetup'){closePanel();const l=$('#fName');if(l){l.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>l.focus(),400)}return}
+  if(t.id==='goSteps'){closePanel();paper.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(t.id==='spDemo'){closePanel();sample=true;mode='edition';viewing={date:todayStr(),text:SAMPLE,sample:true};renderEdition(viewing);renderRadio();track('sample_viewed');paper.scrollIntoView({behavior:'smooth'});return}
   if(t.id==='tune'||t.dataset.act==='tune'){tune(cur+1);return}
   if(t.id==='editTopics'){click();go('settings');setTimeout(()=>{const l=$('#topicsLbl');if(l)l.scrollIntoView({behavior:'smooth',block:'start'})},60);return}
   if(t.closest('#stationChips')&&t.dataset.i!=null){tune(+t.dataset.i);return}
