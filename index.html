@@ -604,7 +604,7 @@ document.addEventListener('click',e=>{
       if(!draft.name.trim()){$('#eName').textContent='כתבו שם – הוא יופיע על הלוחית';ok=false}
       if(draft.stations.length<2){$('#eSt').textContent='בחרו לפחות 2 תחנות';ok=false}
       if(draft.plateLang==='en'&&!(draft.nameEn||'').trim())draft.nameEn=draft.name;
-      if(!ok)return;
+      if(!ok){const e1=[$('#eName'),$('#eSt')].find(x=>x&&x.textContent);toast(e1?e1.textContent:'חסר משהו בטופס');if(e1){e1.scrollIntoView({behavior:'smooth',block:'center'})}track('save_blocked',{reason:!draft.name.trim()?'name':'stations'});return}
       const firstTime=!S.settings;draft.name=draft.name.trim();draft.ai=draft.ai||'claude';draft.delivery=curDel(draft);S.settings=draft;track(firstTime?'radio_built':'settings_saved',{stations:draft.stations.length,ai:draft.ai,length:draft.length});save();pushProfile();cur=0;
       setPower(true);go('edition');paper.scrollIntoView({behavior:'smooth'});return}
   }
